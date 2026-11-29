@@ -4513,9 +4513,21 @@
   "note": "Fixed on branch fix/dark-primary-button (not merged yet): in dark mode the primary button uses the brand accent (#ff5a70) with dark text (#1d1e25) instead of #1d1e25 on a #171717 surface, so Save and similar buttons are visible; hover and active use the accent's hover/active shades. Light mode is unchanged. Checked in a dark-mode browser (sales order form; screenshots in D:/petra_erp/css-shots/dark-*.png). The language-switcher labels are kept (native name plus English name)."
  },
  "rv-fe:shared:32": {
-  "status": "decision",
+  "status": "in-progress",
+  "ref": "fix/pdf-row-limit",
+  "date": "2026-11-29",
+  "note": "Decision 2026-11-29 (owner): no background worker, keep it simple. A PDF export holds up to 500 rows; above that the user gets a message pointing to Excel (and to narrowing the filters), and no file is built. Done on branch fix/pdf-row-limit (not merged yet). Excel has no such limit. fetchAllPages truncation was fixed earlier."
+ },
+ "rv-fe:shared:63": {
+  "status": "wontfix",
   "ref": "frontend release_1.1.0",
   "date": "2026-11-29",
-  "note": "fetch-all part is fixed. Open: very large PDFs are built in the browser, so a tens-of-thousands-of-rows PDF freezes the tab. Owner's idea (2026-11-29): above a row threshold, build in the background and download when ready (like a drive zip) instead of refusing. Proposal: threshold about 5,000 rows builds the PDF in a Web Worker with a visible 'preparing your file' notice and an automatic download, plus a hard ceiling (about 50,000) that points to Excel. A true server-side job exists only for reports the backend export service covers; the browser-built reports cannot move there. Waiting for the owner's go and thresholds."
+  "note": "Decision 2026-11-29 (owner): no CI. The self-hosted GitLab has stalled on pipelines before, so every merge is verified by hand (lint, tsc, test, build on the branch). The husky pre-commit hook runs prettier only. The pnpm test script covers all test files; a few tests were already failing before the 2026-11 batches."
+ },
+ "rv-fe:shared:43": {
+  "status": "in-progress",
+  "ref": "fix/pdf-row-limit",
+  "date": "2026-11-29",
+  "note": "Decision 2026-11-29 (owner), on branch fix/pdf-row-limit (second commit, not merged yet): a record the backend sends without a status shows '-' and offers no approve/reject (it is no longer treated as pending); quantities are no longer added across units: the list cell shows per-unit totals ('2 kg, 3 pcs', first three units then '+N') and the printed document leaves the quantity total empty when units differ. Posting period: the form derives it from the date picker (read-only), so the one-month rewrite is by design."
  }
 }

@@ -32382,8 +32382,8 @@
   "severity": "medium",
   "title": "About half of the test files are not wired to any script; no CI",
   "summary": "Unit tests exist for posting period, depreciation, mappings and exports. A single pnpm test script now runs them, but no pipeline runs it.",
-  "status": "in-progress",
-  "status_evidence": "Partly done: package.json has a `test` script (tsx --test \"src/**/*.test.ts\", l.15) that covers all 82 test files; but CI is paused (.gitlab-ci.yml workflow `when: never`) and its only quality job is lint, so no test or build runs in CI.",
+  "status": "wontfix",
+  "status_evidence": "Decision 2026-11-29 (owner): no CI. The self-hosted GitLab has stalled on pipelines before, so every merge is verified by hand (lint, tsc, test, build on the branch). The husky pre-commit hook runs prettier only. The pnpm test script covers all test files; a few tests were already failing before the 2026-11 batches.",
   "evidence_level": "verified",
   "found": "2026-11-02",
   "source": "FRONTEND-BY-MODULE/07-shared.md",
@@ -32394,8 +32394,8 @@
   "theme": "Export rounds with `toFixed`; screen rounds with `Intl`  [LOW] [VERIFIED]  [size S]  (source IDs: fe-D44-6, fe-D42-8 (SUSPECT); highest severity LOW)",
   "set": "review-fe",
   "checked": {
-   "ref": "frontend release_beta_1.0.0@05aecf15",
-   "date": "2026-11-13"
+   "ref": "frontend release_1.1.0",
+   "date": "2026-11-29"
   },
   "steps": [
    "Run pnpm test locally."
@@ -32921,8 +32921,8 @@
   "severity": "low",
   "title": "`fetchAllPages` stops on the first short page and at 400 pages silently; PDF has no row cap",
   "summary": "The 'export whole filter' helper used to stop at the first short page and silently cut the list at 400 pages, giving an incomplete file that looked complete. That is fixed. Very large PDFs (tens of thousands of rows) can still freeze the tab because no row limit exists.",
-  "status": "decision",
-  "status_evidence": "fetch-all part is fixed. Open: very large PDFs are built in the browser, so a tens-of-thousands-of-rows PDF freezes the tab. Owner's idea (2026-11-29): above a row threshold, build in the background and download when ready (like a drive zip) instead of refusing. Proposal: threshold about 5,000 rows builds the PDF in a Web Worker with a visible 'preparing your file' notice and an automatic download, plus a hard ceiling (about 50,000) that points to Excel. A true server-side job exists only for reports the backend export service covers; the browser-built reports cannot move there. Waiting for the owner's go and thresholds.",
+  "status": "in-progress",
+  "status_evidence": "Decision 2026-11-29 (owner): no background worker, keep it simple. A PDF export holds up to 500 rows; above that the user gets a message pointing to Excel (and to narrowing the filters), and no file is built. Done on branch fix/pdf-row-limit (not merged yet). Excel has no such limit. fetchAllPages truncation was fixed earlier.",
   "evidence_level": "suspect",
   "found": "2026-11-02",
   "source": "FRONTEND-BY-MODULE/07-shared.md",
@@ -32933,7 +32933,7 @@
   "theme": "Export rounds with `toFixed`; screen rounds with `Intl`  [LOW] [VERIFIED]  [size S]  (source IDs: fe-D44-6, fe-D42-8 (SUSPECT); highest severity LOW)",
   "set": "review-fe",
   "checked": {
-   "ref": "frontend release_1.1.0",
+   "ref": "fix/pdf-row-limit",
    "date": "2026-11-29"
   },
   "steps": [
@@ -33250,8 +33250,8 @@
   "severity": "low",
   "title": "Product distribution mappers: units summed, status invented, period rewritten",
   "summary": "The product distribution mappers invent a 'PENDING' status when the backend sends none, shorten a multi-month period to one month on save, and add quantities of different units together (2 kg + 3 pcs shows 5).",
-  "status": "still-bug",
-  "status_evidence": "Still present: features/inventory/product-distribution/mappers.ts l.120 and l.255 default a missing status to 'PENDING'; postingPeriodToRange l.35-47 always rewrites the period to one calendar month, and sum() l.32 adds quantities of different units.",
+  "status": "in-progress",
+  "status_evidence": "Decision 2026-11-29 (owner), on branch fix/pdf-row-limit (second commit, not merged yet): a record the backend sends without a status shows '-' and offers no approve/reject (it is no longer treated as pending); quantities are no longer added across units: the list cell shows per-unit totals ('2 kg, 3 pcs', first three units then '+N') and the printed document leaves the quantity total empty when units differ. Posting period: the form derives it from the date picker (read-only), so the one-month rewrite is by design.",
   "evidence_level": "verified",
   "found": "2026-11-02",
   "source": "FRONTEND-BY-MODULE/07-shared.md",
@@ -33262,8 +33262,8 @@
   "theme": "Export rounds with `toFixed`; screen rounds with `Intl`  [LOW] [VERIFIED]  [size S]  (source IDs: fe-D44-6, fe-D42-8 (SUSPECT); highest severity LOW)",
   "set": "review-fe",
   "checked": {
-   "ref": "frontend release_beta_1.0.0@05aecf15",
-   "date": "2026-11-13"
+   "ref": "fix/pdf-row-limit",
+   "date": "2026-11-29"
   },
   "steps": [
    "Open an existing multi-month product distribution (Inventory > Product Distribution > Edit).",
