@@ -23608,7 +23608,7 @@
   "severity": "medium",
   "title": "Detail and summary reads turn any error into not found or zero",
   "summary": "Some detail and summary reads turn a server error into 'not found' or a zero count, so an outage looks like missing data.",
-  "status": "fixed-per-log",
+  "status": "still-bug",
   "status_evidence": "Deposit reads fixed (customer-deposits/index.ts:213-219, only 404 is null). Still swallow all errors to null: ims-reports/index.ts:100-103,125-128,201-204, demand.ts:259-262 getDemandOrderDetails, customers/index.ts:323-325 getCustomerSumma | Repro: Backend error on an IMS report or customer summary shows empty or not-found instead of an error with retry.",
   "evidence_level": "verified",
   "found": "2026-11-02",
@@ -24497,7 +24497,7 @@
   "severity": "medium",
   "title": "Demand form QTY validation \"Stock qty\" shows 95 (all channels, all bins, including the 5 returned pieces) for Other Corporate whose own stoc",
   "summary": "The quantity validation 'Stock qty' counts stock of every channel and bin (including returned pieces), so a channel with 30 pieces shows 95 and a demand for more than the channel holds passes.",
-  "status": "fixed",
+  "status": "still-bug",
   "status_evidence": "Still a bug in code: the demand's stockQty comes from inventoryBalanceFacade.sumOnHandQtyByItemIds (SalesDemandDomainService.java:489), i.e. all channels and bins; the FE only shows it (erp-api/sales/sales-demand/index.ts:955, columns.tsx:362).",
   "evidence_level": "verified",
   "found": "2026-11-11",
@@ -26296,7 +26296,7 @@
   "severity": "low",
   "title": "Oversized files, eslint-disable without reason",
   "summary": "Very large facade files and uncommented lint suppressions slow review and cause merge conflicts.",
-  "status": "fixed",
+  "status": "still-bug",
   "status_evidence": "erp-api/sales/delivery-orders/index.ts 2123 lines, invoices 1683, sales-demand 1667, orders 1495; eslint-disable without reason at customer-form-tabs.tsx:393, receipt-create-form-view.tsx:131, use-receipt-customer-invoices.tsx:82. | Repro: No UI symptom; maintainability.",
   "evidence_level": "verified",
   "found": "2026-11-02",
@@ -33514,7 +33514,7 @@
   "title": "Query-param parsing copied per route, with gaps",
   "summary": "Each route page re-implements reading a query parameter and some do not guard bad values, so ?page=abc may send page=NaN and a repeated parameter becomes an array.",
   "status": "in-progress",
-  "status_evidence": "Partly fixed on branch fix/shared-batch4 (merged in release_1.1.0): one shared firstParam (shared/utils/search-params.ts) replaces 23 local copies. Left: material-requisition/query.ts and the trimming variants in purchase/vendor/new and sales-demand/customer/new, and the page-param parsing itself.",
+  "status_evidence": "Partly fixed (shared-batch4 merged; fix/shared-leftovers not merged yet): one shared firstParam replaces all local copies except the two that trim and default to an empty string (purchase/vendor/new, sales-demand/customer/new), which have different behaviour on purpose. Left: the page-param parsing itself.",
   "evidence_level": "verified",
   "found": "2026-11-02",
   "source": "FRONTEND-BY-MODULE/07-shared.md",
@@ -33525,7 +33525,7 @@
   "theme": "Export rounds with `toFixed`; screen rounds with `Intl`  [LOW] [VERIFIED]  [size S]  (source IDs: fe-D44-6, fe-D42-8 (SUSPECT); highest severity LOW)",
   "set": "review-fe",
   "checked": {
-   "ref": "fix/shared-batch4",
+   "ref": "fix/shared-leftovers",
    "date": "2026-11-29"
   },
   "steps": [
@@ -33578,8 +33578,8 @@
   "severity": "low",
   "title": "Contra and other lists inline the customize-columns header with a literal blue",
   "summary": "List screens inline the Customize Columns icon in a literal blue that ignores the accent colour and dark mode; a shared CustomizeColumnsHeader component exists.",
-  "status": "in-progress",
-  "status_evidence": "Partly fixed on branch fix/shared-batch5 (merged in release_1.1.0): all 23 literal text-blue-500 customize-columns icons now use the theme colour text-info. The header block itself is still copied inline in each list (one shared component would be the next step).",
+  "status": "fixed",
+  "status_evidence": "Fixed on branch fix/shared-leftovers (not merged yet): the 23 inline customize-columns headers use the shared CustomizeColumnsHeader (new centered option for centred columns); unused imports and the tCommon hooks they left behind are gone. The 6 left-aligned copies now render as inline-flex like the rest.",
   "evidence_level": "verified",
   "found": "2026-11-02",
   "source": "FRONTEND-BY-MODULE/07-shared.md",
@@ -33590,7 +33590,7 @@
   "theme": "Export rounds with `toFixed`; screen rounds with `Intl`  [LOW] [VERIFIED]  [size S]  (source IDs: fe-D44-6, fe-D42-8 (SUSPECT); highest severity LOW)",
   "set": "review-fe",
   "checked": {
-   "ref": "fix/shared-batch5",
+   "ref": "fix/shared-leftovers",
    "date": "2026-11-29"
   },
   "steps": [
@@ -33676,7 +33676,7 @@
   "title": "Message files: parity gaps, unused keys, untranslated values",
   "summary": "The English and Bangla message files do not match: two keys are missing in Bangla (users see the key or a fallback) and three exist only in Bangla.",
   "status": "in-progress",
-  "status_evidence": "Partly fixed on branch fix/shared-batch4 (merged in release_1.1.0): the two dead bn-only safetyStockLevel keys are gone, so en and bn now match key for key. Left: about 80 unused English-only keys under settings.system.yearEndClosing and demo option names in inventory-warehouse (not removed without a product check).",
+  "status_evidence": "Fixed on branch fix/shared-leftovers (not merged yet): the whole unused settings.system.yearEndClosing message block (111 keys, en and bn) is removed; the period-end screens read accounting.periodEnd and nothing referenced it. Left: demo option names in inventory-warehouse (kept until a product check).",
   "evidence_level": "unknown",
   "found": "2026-11-02",
   "source": "FRONTEND-BY-MODULE/07-shared.md",
@@ -33687,7 +33687,7 @@
   "theme": "Export rounds with `toFixed`; screen rounds with `Intl`  [LOW] [VERIFIED]  [size S]  (source IDs: fe-D44-6, fe-D42-8 (SUSPECT); highest severity LOW)",
   "set": "review-fe",
   "checked": {
-   "ref": "fix/shared-batch4",
+   "ref": "fix/shared-leftovers",
    "date": "2026-11-29"
   },
   "steps": [
