@@ -4435,63 +4435,63 @@
   "date": "2026-11-26"
  },
  "rv-fe:shared:27": {
-  "status": "in-progress",
-  "note": "Fixed on branch fix/shared-batch4 (not merged yet): both approval components use one ApprovalCycleBadge, so an approved attempt is green in both and the status is a readable label. The two components themselves are still two.",
+  "status": "fixed",
+  "note": "Fixed on branch fix/shared-batch4 (merged in release_1.1.0): both approval components use one ApprovalCycleBadge, so an approved attempt is green in both and the status is a readable label. The two components themselves are still two.",
   "ref": "fix/shared-batch4",
   "date": "2026-11-29"
  },
  "rv-fe:shared:28": {
-  "status": "in-progress",
-  "note": "Fixed on branch fix/shared-batch4 (not merged yet): clearing the category select returns the all-value instead of an empty string. The raw load error was already replaced by the common message.",
+  "status": "fixed",
+  "note": "Fixed on branch fix/shared-batch4 (merged in release_1.1.0): clearing the category select returns the all-value instead of an empty string. The raw load error was already replaced by the common message.",
   "ref": "fix/shared-batch4",
   "date": "2026-11-29"
  },
  "rv-fe:shared:52": {
   "status": "in-progress",
-  "note": "Partly fixed on branch fix/shared-batch4 (not merged yet): one shared firstParam (shared/utils/search-params.ts) replaces 23 local copies. Left: material-requisition/query.ts and the trimming variants in purchase/vendor/new and sales-demand/customer/new, and the page-param parsing itself.",
+  "note": "Partly fixed on branch fix/shared-batch4 (merged in release_1.1.0): one shared firstParam (shared/utils/search-params.ts) replaces 23 local copies. Left: material-requisition/query.ts and the trimming variants in purchase/vendor/new and sales-demand/customer/new, and the page-param parsing itself.",
   "ref": "fix/shared-batch4",
   "date": "2026-11-29"
  },
  "rv-fe:shared:58": {
   "status": "in-progress",
-  "note": "Partly fixed on branch fix/shared-batch4 (not merged yet): the two dead bn-only safetyStockLevel keys are gone, so en and bn now match key for key. Left: about 80 unused English-only keys under settings.system.yearEndClosing and demo option names in inventory-warehouse (not removed without a product check).",
+  "note": "Partly fixed on branch fix/shared-batch4 (merged in release_1.1.0): the two dead bn-only safetyStockLevel keys are gone, so en and bn now match key for key. Left: about 80 unused English-only keys under settings.system.yearEndClosing and demo option names in inventory-warehouse (not removed without a product check).",
   "ref": "fix/shared-batch4",
   "date": "2026-11-29"
  },
  "rv-fe:shared:62": {
   "status": "in-progress",
-  "note": "Partly fixed on branch fix/shared-batch4 (not merged yet): the email list View and attachment links are real buttons; the progress bar has one warning tone, a rounded percent and a theme text colour.",
+  "note": "Partly fixed on branch fix/shared-batch4 (merged in release_1.1.0): the email list View and attachment links are real buttons; the progress bar has one warning tone, a rounded percent and a theme text colour.",
   "ref": "fix/shared-batch4",
   "date": "2026-11-29"
  },
  "rv-fe:shared:39": {
   "status": "in-progress",
-  "note": "Partly fixed on branch fix/shared-batch4 (not merged yet): buildDocx now rejects instead of throwing synchronously. Left: getLayout silently falls back to the standard layout (layouts register by import side effect, so throwing needs a browser check), English TAKA ONLY words, no complex-script font in Word.",
+  "note": "Partly fixed on branch fix/shared-batch4 (merged in release_1.1.0): buildDocx now rejects instead of throwing synchronously. Left: getLayout silently falls back to the standard layout (layouts register by import side effect, so throwing needs a browser check), English TAKA ONLY words, no complex-script font in Word.",
   "ref": "fix/shared-batch4",
   "date": "2026-11-29"
  },
  "rv-fe:shared:55": {
   "status": "in-progress",
-  "note": "Partly fixed on branch fix/shared-batch5 (not merged yet): all 23 literal text-blue-500 customize-columns icons now use the theme colour text-info. The header block itself is still copied inline in each list (one shared component would be the next step).",
+  "note": "Partly fixed on branch fix/shared-batch5 (merged in release_1.1.0): all 23 literal text-blue-500 customize-columns icons now use the theme colour text-info. The header block itself is still copied inline in each list (one shared component would be the next step).",
   "ref": "fix/shared-batch5",
   "date": "2026-11-29"
  },
  "rv-fe:shared:56": {
   "status": "in-progress",
-  "note": "Partly fixed on branch fix/shared-batch5 (not merged yet): the dead deprecated ApArRegisterDto/ApArRegisterParams and getStatusColor are removed. Left: the two UserAccessResponseDto shapes (account vs auth/access differ), isRead/read both kept on purpose (backend may send either).",
+  "note": "Partly fixed on branch fix/shared-batch5 (merged in release_1.1.0): the dead deprecated ApArRegisterDto/ApArRegisterParams and getStatusColor are removed. Left: the two UserAccessResponseDto shapes (account vs auth/access differ), isRead/read both kept on purpose (backend may send either).",
   "ref": "fix/shared-batch5",
   "date": "2026-11-29"
  },
  "rv-fe:shared:36": {
   "status": "in-progress",
-  "note": "Partly fixed on branch fix/shared-batch5 (not merged yet): signature designations are no longer cut at three lines (the page height already follows the line count). Left: a terms/signature block taller than one page is not split.",
+  "note": "Partly fixed on branch fix/shared-batch5 (merged in release_1.1.0): signature designations are no longer cut at three lines (the page height already follows the line count). Left: a terms/signature block taller than one page is not split.",
   "ref": "fix/shared-batch5",
   "date": "2026-11-29"
  },
  "rv-fe:shared:54": {
-  "status": "in-progress",
+  "status": "fixed",
   "ref": "fix/form-label-style",
   "date": "2026-11-29",
-  "note": "Decided 2026-11-29: every form label is 14px, weight 400, foreground, no text-transform. Done on branch fix/form-label-style (not merged yet): 12 per-page label copies removed (508 lines), pages use the shared form-stacked-label-compact layout, read-only captions in those grids match; checked in a browser before and after (screenshots in D:/petra_erp/css-shots). Left: many label texts are typed in capitals in the message files (about 2,470 English strings app-wide), so they still look uppercase; that is content, not CSS. Invoice, fulfillment and credit memo forms only open with an order or memo id and were not shot."
+  "note": "Decided 2026-11-29: every form label is 14px, weight 400, foreground, no text-transform. Done on branch fix/form-label-style (merged in release_1.1.0): 12 per-page label copies removed (508 lines), pages use the shared form-stacked-label-compact layout, read-only captions in those grids match; checked in a browser before and after (screenshots in D:/petra_erp/css-shots). Left: many label texts are typed in capitals in the message files (about 2,470 English strings app-wide), so they still look uppercase; that is content, not CSS. Invoice, fulfillment and credit memo forms only open with an order or memo id and were not shot."
  }
 }
