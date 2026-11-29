@@ -9,3 +9,4 @@ coverage/
 .env.*
 !.env.example
 drizzle/meta/_journal.json.tmp
+data/portal-state.json
