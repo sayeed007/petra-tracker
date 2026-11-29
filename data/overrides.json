@@ -4499,5 +4499,11 @@
   "ref": "fix/shared-forward-helper",
   "date": "2026-11-29",
   "note": "Fixed on branch fix/shared-forward-helper (not merged yet): export, sales PDF and the quotation sample-template routes now share one buildFileResponse (src/app/api/_file-response.ts); 100 lines of copies gone. The two media routes were left separate on purpose: they cache for a day, forward Range headers and always send content-length, which the file downloads must not do."
+ },
+ "rv-fe:shared:53": {
+  "status": "in-progress",
+  "ref": "fix/shared-globals-dead-css",
+  "date": "2026-11-29",
+  "note": "Partly fixed on branch fix/shared-globals-dead-css (not merged yet): the two unused blocks the item named are gone (100 lines): .app-secondary-nav-link (no component uses the class) and .app-tabs-card, whose fixed 50rem tab minimum is what forced horizontal scrolling on phones; nothing referenced it, so no screen changes. Checked every other class in globals.css for use; the rest are used. Left: the feature-specific rules that still carry !important (about 90) would each need a browser check, so they are left for the feature owners."
  }
 }

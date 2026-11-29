@@ -33546,8 +33546,8 @@
   "severity": "low",
   "title": "Global stylesheet holds dead and feature-specific rules with `!important`",
   "summary": "The global stylesheet still carries an unused navigation block and a fixed 50rem tab minimum that forces horizontal scrolling on phones, plus feature-specific rules with !important.",
-  "status": "still-bug",
-  "status_evidence": "Still present: src/app/globals.css l.514-539 still holds the .app-secondary-nav-link block and l.830 .app-tabs-card min-width: 50rem.",
+  "status": "in-progress",
+  "status_evidence": "Partly fixed on branch fix/shared-globals-dead-css (not merged yet): the two unused blocks the item named are gone (100 lines): .app-secondary-nav-link (no component uses the class) and .app-tabs-card, whose fixed 50rem tab minimum is what forced horizontal scrolling on phones; nothing referenced it, so no screen changes. Checked every other class in globals.css for use; the rest are used. Left: the feature-specific rules that still carry !important (about 90) would each need a browser check, so they are left for the feature owners.",
   "evidence_level": "verified",
   "found": "2026-11-02",
   "source": "FRONTEND-BY-MODULE/07-shared.md",
@@ -33558,8 +33558,8 @@
   "theme": "Export rounds with `toFixed`; screen rounds with `Intl`  [LOW] [VERIFIED]  [size S]  (source IDs: fe-D44-6, fe-D42-8 (SUSPECT); highest severity LOW)",
   "set": "review-fe",
   "checked": {
-   "ref": "frontend release_beta_1.0.0@05aecf15",
-   "date": "2026-11-13"
+   "ref": "fix/shared-globals-dead-css",
+   "date": "2026-11-29"
   },
   "steps": [
    "Open a screen with app-tabs-card tabs at 375 px width."
