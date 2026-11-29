@@ -4477,9 +4477,9 @@
   "date": "2026-11-29"
  },
  "rv-fe:shared:56": {
-  "status": "in-progress",
-  "note": "Partly fixed on branch fix/shared-batch5 (merged in release_1.1.0): the dead deprecated ApArRegisterDto/ApArRegisterParams and getStatusColor are removed. Left: the two UserAccessResponseDto shapes (account vs auth/access differ), isRead/read both kept on purpose (backend may send either).",
-  "ref": "fix/shared-batch5",
+  "status": "fixed",
+  "note": "Fixed on branch fix/shared-access-dto (not merged yet): one UserAccessResponseDto in erp-api/auth/access, now with roleNames (the backend sends it); the account facade imports it instead of keeping a looser copy. Dead ApArRegister types and getStatusColor went in batch 5. isRead/read are both kept on purpose (backend may send either).",
+  "ref": "fix/shared-access-dto",
   "date": "2026-11-29"
  },
  "rv-fe:shared:36": {
