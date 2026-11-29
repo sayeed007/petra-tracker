@@ -32033,7 +32033,7 @@
   "title": "Seven copies of `formatAmount` and 61 files building `Intl.NumberFormat`",
   "summary": "The same amount can be formatted by many different local helpers, so the same figure may appear with different grouping on different screens. Purchase screens always use Indian grouping (12,34,567) regardless of the General Settings number format.",
   "status": "in-progress",
-  "status_evidence": "Step 1 done on branch fix/money-format-consolidation (not merged yet): the six per-module purchase formatAmount/formatDecimal copies (plus an unused one and an empty utils file) are gone; 22 files use one formatIndianAmount/formatIndianDecimal in shared/utils/number-format.ts, same lakh/crore output (12,34,567; Bangla digits in Bangla) and a dash for no value. Owner decision 2026-11-29: purchase keeps lakh/crore for now, but money must end up one format across all modules and follow the company number-format setting; a lakh/crore choice can be added to that setting later (today it only offers 4 three-digit-group formats). Still bypassing the setting (follow-up): erp-api/sales/orders/mapper.ts and erp-api/settings/sales/index.ts (hard-coded en-US), field-force/*, gate-pass, inventory adjustments and unit-options, settings sales/warehouse panels (locale only, not the setting); sales-demand keeps 5 thin wrappers over the setting-following hook.",
+  "status_evidence": "Done on branch feature/money-format-follows-settings (not merged yet; it contains the earlier fix/money-format-consolidation). Owner rule 2026-11-29: every amount and quantity in every module follows the company Number Format setting, with a lakh/crore choice added to the setting. Frontend: formatAppNumber groups lakh/crore; the settings screen offers 1,00,000.00 and 1,00,000; the purchase-only Indian grouping helpers are deleted; about 160 files in purchase, sales, settings, accounting, inventory, field-force, reports, shipping, gate-pass and shared now display through useFormatNumber / AppNumber / formatAppNumber (column factories take a FormatNumber parameter; the sales-order customer credit fields are numbers, formatted on screen); PDF and Tally-style exports group lakh/crore too (Excel cells stay numbers and use the PC's own digit grouping). Missing values show '-'. Backend: branch feature/number-format-lakh-crore adds LAKH_CRORE and LAKH_CRORE_DECIMAL to NumberFormatOption (label stored as text, no migration; FormatService groups by hand; 3 unit tests pass). Verified in a browser: an e2e stack built from the backend branch, lakh/crore-sized purchase, sales (up to 50 crore) and accounting data, then a crawl of 127 list and detail pages under all six formats in English and the lakh/crore format in Bangla: every number shown in a wrong grouping was reported; the crawl found two real leaks (ASE target 'BDT 15000' and invoice line price), both fixed, and then only account codes, phone and bank numbers remained. Not covered: field-force screens had no data in the stack, and PDF/Excel files were checked by unit tests only. Existing companies keep their current setting; to see 12,34,567 a company chooses 1,00,000.00 in Settings. The seed default stays 1,000,000 (owner decision).",
   "evidence_level": "verified",
   "found": "2026-11-02",
   "source": "FRONTEND-BY-MODULE/07-shared.md",
@@ -32044,8 +32044,8 @@
   "theme": "Export rounds with `toFixed`; screen rounds with `Intl`  [LOW] [VERIFIED]  [size S]  (source IDs: fe-D44-6, fe-D42-8 (SUSPECT); highest severity LOW)",
   "set": "review-fe",
   "checked": {
-   "ref": "fix/money-format-consolidation",
-   "date": "2026-11-29"
+   "ref": "feature/money-format-follows-settings",
+   "date": "2026-11-30"
   },
   "steps": [
    "In Settings > General set a different number format.",
