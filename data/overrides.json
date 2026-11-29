@@ -3409,10 +3409,10 @@
   "note": "Closed 2026-11-26 (product owner): a manager can only be replaced, not removed, by design; the reported silent keep of a cleared manager has no path left on screen. Checked 2026-11-26 against the current code: the backend no longer creates a null manager. With no userId in an update (SalesGeographyManagerDomainService.reassignOnGeographyUpdate) it leaves the assignment exactly as it is. The reworked org-structure screen never sends a cleared assignee either (save-plan.ts sends assigneeId only when a person is chosen) and its person field has no clear button. So the old complaint, a silent save that keeps a manager the user cleared, has no path left on screen. What remains is that a manager can only be replaced, not removed: there is no unassign operation on either side. Needed only if a post must be able to stay empty (a person leaves and nobody takes the post yet); today that is handled by assigning someone else or deactivating the user."
  },
  "demo:shell:notifications-unread-count-401": {
-  "status": "decision",
-  "ref": "backend release_1.1.0@5be512f02",
-  "date": "2026-11-26",
-  "note": "Re-checked on backend release_1.1.0: needs a decision. The ERP backend has no /api/notifications/unread-count (404 here, no controller); it is the central notification service via the frontend proxy. Hiding the bell on 401 is a frontend/product choice (the poll already slows down, live-sync.test.ts)."
+  "status": "wontfix",
+  "ref": "frontend release_1.1.0",
+  "date": "2026-11-29",
+  "note": "Decision 2026-11-29 (delegated to the developer): no code change. The failed unread-count read is already invisible on the page (the bell stays at 0; the panel shows its own load error only when opened). Hiding the bell on a 401 would also hide a real expired-session or outage signal. The 401 itself comes from the notification service not running, which is an environment matter, not a frontend defect."
  },
  "e2e:year:post-cogs-numeric-overflow": {
   "status": "still-bug",
@@ -4466,7 +4466,7 @@
  },
  "rv-fe:shared:39": {
   "status": "in-progress",
-  "note": "Partly fixed (buildDocx rejection merged in release_1.1.0; the rest on fix/shared-export-leftovers, not merged yet): Word documents now name Nirmala UI as the complex-script font so Bangla text is not left to Word's fallback; getLayout logs an error when an id is not registered instead of silently using the standard layout (it does not throw, because layouts register by import and a throw could break a working export). Left: the amount-in-words text is English (TAKA ONLY); a Bangla version needs a product decision on wording.",
+  "note": "Partly fixed (buildDocx rejection merged in release_1.1.0; the rest on fix/shared-export-leftovers, not merged yet): Word documents now name Nirmala UI as the complex-script font so Bangla text is not left to Word's fallback; getLayout logs an error when an id is not registered instead of silently using the standard layout (it does not throw, because layouts register by import and a throw could break a working export). The Bangla amount in words (টাকা … মাত্র।) already existed for sales documents; purchase and journal documents now pass the locale too (branch fix/amount-in-words-bn, not merged yet).",
   "ref": "fix/shared-export-leftovers",
   "date": "2026-11-29"
  },
@@ -4511,5 +4511,11 @@
   "ref": "fix/dark-primary-button",
   "date": "2026-11-29",
   "note": "Fixed on branch fix/dark-primary-button (not merged yet): in dark mode the primary button uses the brand accent (#ff5a70) with dark text (#1d1e25) instead of #1d1e25 on a #171717 surface, so Save and similar buttons are visible; hover and active use the accent's hover/active shades. Light mode is unchanged. Checked in a dark-mode browser (sales order form; screenshots in D:/petra_erp/css-shots/dark-*.png). The language-switcher labels are kept (native name plus English name)."
+ },
+ "rv-fe:shared:32": {
+  "status": "decision",
+  "ref": "frontend release_1.1.0",
+  "date": "2026-11-29",
+  "note": "fetch-all part is fixed. Open: very large PDFs are built in the browser, so a tens-of-thousands-of-rows PDF freezes the tab. Owner's idea (2026-11-29): above a row threshold, build in the background and download when ready (like a drive zip) instead of refusing. Proposal: threshold about 5,000 rows builds the PDF in a Web Worker with a visible 'preparing your file' notice and an automatic download, plus a hard ceiling (about 50,000) that points to Excel. A true server-side job exists only for reports the backend export service covers; the browser-built reports cannot move there. Waiting for the owner's go and thresholds."
  }
 }

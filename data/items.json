@@ -32486,13 +32486,13 @@
   "tests": [],
   "verify": "Stop polling after the first 401 and hide the bell, or return 0.",
   "owner": "Frontend / Backend",
-  "status": "decision",
-  "status_evidence": "Re-checked on backend release_1.1.0: needs a decision. The ERP backend has no /api/notifications/unread-count (404 here, no controller); it is the central notification service via the frontend proxy. Hiding the bell on 401 is a frontend/product choice (the poll already slows down, live-sync.test.ts).",
+  "status": "wontfix",
+  "status_evidence": "Decision 2026-11-29 (delegated to the developer): no code change. The failed unread-count read is already invisible on the page (the bell stays at 0; the panel shows its own load error only when opened). Hiding the bell on a 401 would also hide a real expired-session or outage signal. The 401 itself comes from the notification service not running, which is an environment matter, not a frontend defect.",
   "evidence_level": "observed",
   "found": "2026-11-15",
   "checked": {
-   "ref": "backend release_1.1.0@5be512f02",
-   "date": "2026-11-26"
+   "ref": "frontend release_1.1.0",
+   "date": "2026-11-29"
   },
   "refs": [],
   "size": "",
@@ -32921,8 +32921,8 @@
   "severity": "low",
   "title": "`fetchAllPages` stops on the first short page and at 400 pages silently; PDF has no row cap",
   "summary": "The 'export whole filter' helper used to stop at the first short page and silently cut the list at 400 pages, giving an incomplete file that looked complete. That is fixed. Very large PDFs (tens of thousands of rows) can still freeze the tab because no row limit exists.",
-  "status": "in-progress",
-  "status_evidence": "Main defect fixed: src/shared/export/fetch-all.ts now loops on total (l.27-31) and throws FetchAllPagesTruncatedError at maxPages (l.35). No PDF row cap found in shared/export/pdf.ts or document-format/pdf.ts, so that half of the title is still open.",
+  "status": "decision",
+  "status_evidence": "fetch-all part is fixed. Open: very large PDFs are built in the browser, so a tens-of-thousands-of-rows PDF freezes the tab. Owner's idea (2026-11-29): above a row threshold, build in the background and download when ready (like a drive zip) instead of refusing. Proposal: threshold about 5,000 rows builds the PDF in a Web Worker with a visible 'preparing your file' notice and an automatic download, plus a hard ceiling (about 50,000) that points to Excel. A true server-side job exists only for reports the backend export service covers; the browser-built reports cannot move there. Waiting for the owner's go and thresholds.",
   "evidence_level": "suspect",
   "found": "2026-11-02",
   "source": "FRONTEND-BY-MODULE/07-shared.md",
@@ -32933,8 +32933,8 @@
   "theme": "Export rounds with `toFixed`; screen rounds with `Intl`  [LOW] [VERIFIED]  [size S]  (source IDs: fe-D44-6, fe-D42-8 (SUSPECT); highest severity LOW)",
   "set": "review-fe",
   "checked": {
-   "ref": "frontend release_beta_1.0.0@05aecf15",
-   "date": "2026-11-13"
+   "ref": "frontend release_1.1.0",
+   "date": "2026-11-29"
   },
   "steps": [
    "Open Reports > Inventory Snapshot with a filter that has more than 5,000 rows.",
@@ -33120,7 +33120,7 @@
   "title": "Small shared-export items",
   "summary": "A group of small defects in the shared document exports: amount in words is always English, a synchronous throw bypasses .catch, an unknown layout id silently uses the standard layout, and Bengali text in Word depends on the machine's fonts.",
   "status": "in-progress",
-  "status_evidence": "Partly fixed (buildDocx rejection merged in release_1.1.0; the rest on fix/shared-export-leftovers, not merged yet): Word documents now name Nirmala UI as the complex-script font so Bangla text is not left to Word's fallback; getLayout logs an error when an id is not registered instead of silently using the standard layout (it does not throw, because layouts register by import and a throw could break a working export). Left: the amount-in-words text is English (TAKA ONLY); a Bangla version needs a product decision on wording.",
+  "status_evidence": "Partly fixed (buildDocx rejection merged in release_1.1.0; the rest on fix/shared-export-leftovers, not merged yet): Word documents now name Nirmala UI as the complex-script font so Bangla text is not left to Word's fallback; getLayout logs an error when an id is not registered instead of silently using the standard layout (it does not throw, because layouts register by import and a throw could break a working export). The Bangla amount in words (টাকা … মাত্র।) already existed for sales documents; purchase and journal documents now pass the locale too (branch fix/amount-in-words-bn, not merged yet).",
   "evidence_level": "verified",
   "found": "2026-11-02",
   "source": "FRONTEND-BY-MODULE/07-shared.md",
