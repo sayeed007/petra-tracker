@@ -33021,7 +33021,7 @@
   "title": "Document PDF does not paginate terms or signatures; Excel signature merge can throw",
   "summary": "The document PDF (PO, PR, etc.) draws terms and signatures as one block. The Excel crash with 6 or 7 signatures is fixed. A very long terms list can still run past the page, and long designations are cut to three lines.",
   "status": "in-progress",
-  "status_evidence": "Partly fixed: Excel signatures now go four to a row (document-format/xlsx.ts ~l.293-296, no overlapping merges) and terms/signatures move to a new page when they do not fit (document-format/pdf.ts ~l.485-488). Still open: a tail taller than one page is not split, and sigLines still cuts the designation at 3 lines (pdf.ts l.255).",
+  "status_evidence": "Partly fixed on branch fix/shared-batch5 (not merged yet): signature designations are no longer cut at three lines (the page height already follows the line count). Left: a terms/signature block taller than one page is not split.",
   "evidence_level": "suspect",
   "found": "2026-11-02",
   "source": "FRONTEND-BY-MODULE/07-shared.md",
@@ -33032,8 +33032,8 @@
   "theme": "Export rounds with `toFixed`; screen rounds with `Intl`  [LOW] [VERIFIED]  [size S]  (source IDs: fe-D44-6, fe-D42-8 (SUSPECT); highest severity LOW)",
   "set": "review-fe",
   "checked": {
-   "ref": "frontend release_beta_1.0.0@05aecf15",
-   "date": "2026-11-13"
+   "ref": "fix/shared-batch5",
+   "date": "2026-11-29"
   },
   "steps": [
    "Open a Purchase Order with 30 terms and 7 signatories.",
@@ -33578,8 +33578,8 @@
   "severity": "low",
   "title": "Contra and other lists inline the customize-columns header with a literal blue",
   "summary": "List screens inline the Customize Columns icon in a literal blue that ignores the accent colour and dark mode; a shared CustomizeColumnsHeader component exists.",
-  "status": "still-bug",
-  "status_evidence": "Still present: 23 'text-blue-500' uses remain (e.g. features/inventory/adjustments/components/columns.tsx:33,169; bin-transfers/columns.tsx:37,159) instead of the shared CustomizeColumnsHeader.",
+  "status": "in-progress",
+  "status_evidence": "Partly fixed on branch fix/shared-batch5 (not merged yet): all 23 literal text-blue-500 customize-columns icons now use the theme colour text-info. The header block itself is still copied inline in each list (one shared component would be the next step).",
   "evidence_level": "verified",
   "found": "2026-11-02",
   "source": "FRONTEND-BY-MODULE/07-shared.md",
@@ -33590,8 +33590,8 @@
   "theme": "Export rounds with `toFixed`; screen rounds with `Intl`  [LOW] [VERIFIED]  [size S]  (source IDs: fe-D44-6, fe-D42-8 (SUSPECT); highest severity LOW)",
   "set": "review-fe",
   "checked": {
-   "ref": "frontend release_beta_1.0.0@05aecf15",
-   "date": "2026-11-13"
+   "ref": "fix/shared-batch5",
+   "date": "2026-11-29"
   },
   "steps": [
    "Open the Inventory > Adjustment list in dark mode and look at the column-customize icon."
@@ -33611,7 +33611,7 @@
   "title": "Duplicated and drifted type definitions; dead deprecated aliases",
   "summary": "Several types are defined in more than one place or kept as deprecated aliases, so a new field or status can be missed in one copy.",
   "status": "in-progress",
-  "status_evidence": "Mostly open: erp-api/accounting/reports/types.ts l.274 still exports deprecated ApArRegisterDto; account/types.ts:1 UserAccessResponseDto still duplicated; notifications/types.ts l.20-21 still has isRead and read.",
+  "status_evidence": "Partly fixed on branch fix/shared-batch5 (not merged yet): the dead deprecated ApArRegisterDto/ApArRegisterParams and getStatusColor are removed. Left: the two UserAccessResponseDto shapes (account vs auth/access differ), isRead/read both kept on purpose (backend may send either).",
   "evidence_level": "verified",
   "found": "2026-11-02",
   "source": "FRONTEND-BY-MODULE/07-shared.md",
@@ -33623,8 +33623,8 @@
   "theme": "Export rounds with `toFixed`; screen rounds with `Intl`  [LOW] [VERIFIED]  [size S]  (source IDs: fe-D44-6, fe-D42-8 (SUSPECT); highest severity LOW)",
   "set": "review-fe",
   "checked": {
-   "ref": "frontend release_beta_1.0.0@05aecf15",
-   "date": "2026-11-13"
+   "ref": "fix/shared-batch5",
+   "date": "2026-11-29"
   },
   "steps": [
    "Run grep -rn ApproverDetail src/erp-api (many copies); grep ApArRegisterDto."

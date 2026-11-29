@@ -4469,5 +4469,23 @@
   "note": "Partly fixed on branch fix/shared-batch4 (not merged yet): buildDocx now rejects instead of throwing synchronously. Left: getLayout silently falls back to the standard layout (layouts register by import side effect, so throwing needs a browser check), English TAKA ONLY words, no complex-script font in Word.",
   "ref": "fix/shared-batch4",
   "date": "2026-11-29"
+ },
+ "rv-fe:shared:55": {
+  "status": "in-progress",
+  "note": "Partly fixed on branch fix/shared-batch5 (not merged yet): all 23 literal text-blue-500 customize-columns icons now use the theme colour text-info. The header block itself is still copied inline in each list (one shared component would be the next step).",
+  "ref": "fix/shared-batch5",
+  "date": "2026-11-29"
+ },
+ "rv-fe:shared:56": {
+  "status": "in-progress",
+  "note": "Partly fixed on branch fix/shared-batch5 (not merged yet): the dead deprecated ApArRegisterDto/ApArRegisterParams and getStatusColor are removed. Left: the two UserAccessResponseDto shapes (account vs auth/access differ), isRead/read both kept on purpose (backend may send either).",
+  "ref": "fix/shared-batch5",
+  "date": "2026-11-29"
+ },
+ "rv-fe:shared:36": {
+  "status": "in-progress",
+  "note": "Partly fixed on branch fix/shared-batch5 (not merged yet): signature designations are no longer cut at three lines (the page height already follows the line count). Left: a terms/signature block taller than one page is not split.",
+  "ref": "fix/shared-batch5",
+  "date": "2026-11-29"
  }
 }
