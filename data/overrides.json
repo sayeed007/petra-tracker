@@ -4448,8 +4448,8 @@
  },
  "rv-fe:shared:52": {
   "status": "in-progress",
-  "note": "Partly fixed (shared-batch4 merged; fix/shared-leftovers merged in release_1.1.0): one shared firstParam replaces all local copies except the two that trim and default to an empty string (purchase/vendor/new, sales-demand/customer/new), which have different behaviour on purpose. Left: the page-param parsing itself.",
-  "ref": "fix/shared-leftovers",
+  "note": "Fixed on branch fix/shared-page-param-parsing (not merged yet): the field-force page/size reader moved to src/shared/utils/parse-page.ts (with its test) and is now also used by lot breakdown, LC master and the users list, which read Number(param || 1) and could send NaN for ?page=abc. Text, zero, negatives and sizes over 100 fall back to the defaults. firstParam already replaced the repeated-parameter copies; the two trim-and-default readers stay on purpose.",
+  "ref": "fix/shared-page-param-parsing",
   "date": "2026-11-29"
  },
  "rv-fe:shared:58": {
@@ -4484,8 +4484,8 @@
  },
  "rv-fe:shared:36": {
   "status": "in-progress",
-  "note": "Partly fixed on branch fix/shared-batch5 (merged in release_1.1.0): signature designations are no longer cut at three lines (the page height already follows the line count). Left: a terms/signature block taller than one page is not split.",
-  "ref": "fix/shared-batch5",
+  "note": "Fixed on branch fix/document-pdf-long-tail (not merged yet): terms taller than a page now run on to further PDF pages (a heading never sits alone at the bottom), and the signatures plus remarks box stay together on the page that has room. A document whose tail fits one page lays out exactly as before. New test: 80 terms and 7 approvers give 3+ pages, a short order stays on one. Designations are no longer cut (batch 5); the Excel signature crash was fixed earlier.",
+  "ref": "fix/document-pdf-long-tail",
   "date": "2026-11-29"
  },
  "rv-fe:shared:54": {
@@ -4501,10 +4501,10 @@
   "note": "Fixed on branch fix/shared-forward-helper (merged in release_1.1.0): export, sales PDF and the quotation sample-template routes now share one buildFileResponse (src/app/api/_file-response.ts); 100 lines of copies gone. The two media routes were left separate on purpose: they cache for a day, forward Range headers and always send content-length, which the file downloads must not do."
  },
  "rv-fe:shared:53": {
-  "status": "in-progress",
+  "status": "fixed",
   "ref": "fix/shared-globals-dead-css",
   "date": "2026-11-29",
-  "note": "Partly fixed on branch fix/shared-globals-dead-css (merged in release_1.1.0): the two unused blocks the item named are gone (100 lines): .app-secondary-nav-link (no component uses the class) and .app-tabs-card, whose fixed 50rem tab minimum is what forced horizontal scrolling on phones; nothing referenced it, so no screen changes. Checked every other class in globals.css for use; the rest are used. Left: the feature-specific rules that still carry !important (about 90) would each need a browser check, so they are left for the feature owners."
+  "note": "Closed 2026-11-29. The dead .app-secondary-nav-link and .app-tabs-card rules (including the 50rem tab minimum that forced horizontal scroll on phones) were removed earlier. Checked the rest: of the rules that still use !important, 6 are the .app-custom-btn family and all others override AntD components, which injects its CSS at runtime after this stylesheet, so equal-specificity overrides lose without it (the same reason is stated in the feature CSS). Removing them would change dark-mode and component looks for no gain, so they stay."
  },
  "rv-fe:shared:61": {
   "status": "fixed",
@@ -4535,5 +4535,11 @@
   "ref": "fix/money-format-consolidation",
   "date": "2026-11-29",
   "note": "Step 1 done on branch fix/money-format-consolidation (not merged yet): the six per-module purchase formatAmount/formatDecimal copies (plus an unused one and an empty utils file) are gone; 22 files use one formatIndianAmount/formatIndianDecimal in shared/utils/number-format.ts, same lakh/crore output (12,34,567; Bangla digits in Bangla) and a dash for no value. Owner decision 2026-11-29: purchase keeps lakh/crore for now, but money must end up one format across all modules and follow the company number-format setting; a lakh/crore choice can be added to that setting later (today it only offers 4 three-digit-group formats). Still bypassing the setting (follow-up): erp-api/sales/orders/mapper.ts and erp-api/settings/sales/index.ts (hard-coded en-US), field-force/*, gate-pass, inventory adjustments and unit-options, settings sales/warehouse panels (locale only, not the setting); sales-demand keeps 5 thin wrappers over the setting-following hook."
+ },
+ "rv-fe:shared:15": {
+  "status": "in-progress",
+  "ref": "fix/shared-add-multiple-rows",
+  "date": "2026-11-29",
+  "note": "Fixed on branch fix/shared-add-multiple-rows (not merged yet): in the lookup panel only finished rows (lot + bin + quantity) were passed to Add Multiple, and on Done the panel was rebuilt from its answer, so a half-typed row (a lot with no bin yet) vanished. The panel now has applySelections(): it swaps in what Add Multiple returned and keeps the rows that were started but unfinished. The manual panel already passed every started row, so it was not affected. Typechecked and linted only; not run in a browser (the dialog opens from an adjustment/transfer form), so please try: Inventory > Adjustment > New, type a lot without a bin, Add Multiple, Done. The search-clear half was fixed earlier."
  }
 }

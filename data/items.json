@@ -32569,7 +32569,7 @@
   "title": "Add Multiple drops half-typed rows; async search does not re-run on clear",
   "summary": "In the inventory detail dialog, Add Multiple could drop rows the user had started typing, and clearing the async search kept the old result.",
   "status": "in-progress",
-  "status_evidence": "Half fixed: clearing the async search now calls asyncList.search('') (app-inventory-detail-multiple-dialog.tsx:214). The half-typed-rows part (rows with a lot but no bin vanish after Add Multiple) is not clearly resolved: handleMultipleDone reseeds from nextSelections only (app-inventory-detail-dialog.tsx ~l.123-135).",
+  "status_evidence": "Fixed on branch fix/shared-add-multiple-rows (not merged yet): in the lookup panel only finished rows (lot + bin + quantity) were passed to Add Multiple, and on Done the panel was rebuilt from its answer, so a half-typed row (a lot with no bin yet) vanished. The panel now has applySelections(): it swaps in what Add Multiple returned and keeps the rows that were started but unfinished. The manual panel already passed every started row, so it was not affected. Typechecked and linted only; not run in a browser (the dialog opens from an adjustment/transfer form), so please try: Inventory > Adjustment > New, type a lot without a bin, Add Multiple, Done. The search-clear half was fixed earlier.",
   "evidence_level": "verified",
   "found": "2026-11-02",
   "source": "FRONTEND-BY-MODULE/07-shared.md",
@@ -32580,8 +32580,8 @@
   "theme": "Export rounds with `toFixed`; screen rounds with `Intl`  [LOW] [VERIFIED]  [size S]  (source IDs: fe-D44-6, fe-D42-8 (SUSPECT); highest severity LOW)",
   "set": "review-fe",
   "checked": {
-   "ref": "frontend release_beta_1.0.0@05aecf15",
-   "date": "2026-11-13"
+   "ref": "fix/shared-add-multiple-rows",
+   "date": "2026-11-29"
   },
   "steps": [
    "Inventory > Adjustment > New, open the item detail panel, type a lot without a bin.",
@@ -33021,7 +33021,7 @@
   "title": "Document PDF does not paginate terms or signatures; Excel signature merge can throw",
   "summary": "The document PDF (PO, PR, etc.) draws terms and signatures as one block. The Excel crash with 6 or 7 signatures is fixed. A very long terms list can still run past the page, and long designations are cut to three lines.",
   "status": "in-progress",
-  "status_evidence": "Partly fixed on branch fix/shared-batch5 (merged in release_1.1.0): signature designations are no longer cut at three lines (the page height already follows the line count). Left: a terms/signature block taller than one page is not split.",
+  "status_evidence": "Fixed on branch fix/document-pdf-long-tail (not merged yet): terms taller than a page now run on to further PDF pages (a heading never sits alone at the bottom), and the signatures plus remarks box stay together on the page that has room. A document whose tail fits one page lays out exactly as before. New test: 80 terms and 7 approvers give 3+ pages, a short order stays on one. Designations are no longer cut (batch 5); the Excel signature crash was fixed earlier.",
   "evidence_level": "suspect",
   "found": "2026-11-02",
   "source": "FRONTEND-BY-MODULE/07-shared.md",
@@ -33032,7 +33032,7 @@
   "theme": "Export rounds with `toFixed`; screen rounds with `Intl`  [LOW] [VERIFIED]  [size S]  (source IDs: fe-D44-6, fe-D42-8 (SUSPECT); highest severity LOW)",
   "set": "review-fe",
   "checked": {
-   "ref": "fix/shared-batch5",
+   "ref": "fix/document-pdf-long-tail",
    "date": "2026-11-29"
   },
   "steps": [
@@ -33514,7 +33514,7 @@
   "title": "Query-param parsing copied per route, with gaps",
   "summary": "Each route page re-implements reading a query parameter and some do not guard bad values, so ?page=abc may send page=NaN and a repeated parameter becomes an array.",
   "status": "in-progress",
-  "status_evidence": "Partly fixed (shared-batch4 merged; fix/shared-leftovers merged in release_1.1.0): one shared firstParam replaces all local copies except the two that trim and default to an empty string (purchase/vendor/new, sales-demand/customer/new), which have different behaviour on purpose. Left: the page-param parsing itself.",
+  "status_evidence": "Fixed on branch fix/shared-page-param-parsing (not merged yet): the field-force page/size reader moved to src/shared/utils/parse-page.ts (with its test) and is now also used by lot breakdown, LC master and the users list, which read Number(param || 1) and could send NaN for ?page=abc. Text, zero, negatives and sizes over 100 fall back to the defaults. firstParam already replaced the repeated-parameter copies; the two trim-and-default readers stay on purpose.",
   "evidence_level": "verified",
   "found": "2026-11-02",
   "source": "FRONTEND-BY-MODULE/07-shared.md",
@@ -33525,7 +33525,7 @@
   "theme": "Export rounds with `toFixed`; screen rounds with `Intl`  [LOW] [VERIFIED]  [size S]  (source IDs: fe-D44-6, fe-D42-8 (SUSPECT); highest severity LOW)",
   "set": "review-fe",
   "checked": {
-   "ref": "fix/shared-leftovers",
+   "ref": "fix/shared-page-param-parsing",
    "date": "2026-11-29"
   },
   "steps": [
@@ -33546,8 +33546,8 @@
   "severity": "low",
   "title": "Global stylesheet holds dead and feature-specific rules with `!important`",
   "summary": "The global stylesheet still carries an unused navigation block and a fixed 50rem tab minimum that forces horizontal scrolling on phones, plus feature-specific rules with !important.",
-  "status": "in-progress",
-  "status_evidence": "Partly fixed on branch fix/shared-globals-dead-css (merged in release_1.1.0): the two unused blocks the item named are gone (100 lines): .app-secondary-nav-link (no component uses the class) and .app-tabs-card, whose fixed 50rem tab minimum is what forced horizontal scrolling on phones; nothing referenced it, so no screen changes. Checked every other class in globals.css for use; the rest are used. Left: the feature-specific rules that still carry !important (about 90) would each need a browser check, so they are left for the feature owners.",
+  "status": "fixed",
+  "status_evidence": "Closed 2026-11-29. The dead .app-secondary-nav-link and .app-tabs-card rules (including the 50rem tab minimum that forced horizontal scroll on phones) were removed earlier. Checked the rest: of the rules that still use !important, 6 are the .app-custom-btn family and all others override AntD components, which injects its CSS at runtime after this stylesheet, so equal-specificity overrides lose without it (the same reason is stated in the feature CSS). Removing them would change dark-mode and component looks for no gain, so they stay.",
   "evidence_level": "verified",
   "found": "2026-11-02",
   "source": "FRONTEND-BY-MODULE/07-shared.md",
