@@ -32350,8 +32350,8 @@
   "severity": "medium",
   "title": "Same \"stack label above control\" override copied into 15 CSS files",
   "summary": "The same 'label above the control' form styling is copied into many feature stylesheets with slightly different values, so required marks and spacing differ between forms.",
-  "status": "decision",
-  "status_evidence": "Checked in a browser (11 form pages, computed styles): the form pages do NOT share one label style. Labels are 12px/500/dark on demand, order, customer; 14px/500 on receipt and customer deposit; 12px muted grey on sales return and refund; 14px/400 with no uppercase on vendor. A shared .form-stacked-label(-compact) already exists in globals.css. Merging the per-page blocks would change how these forms look, so it needs one decided label style first (recommended: 12px/500 dark uppercase, as demand/order/customer). Invoice, fulfillment and credit memo need an order/memo id to open, not compared. Screenshots: D:/petra_erp/css-shots.",
+  "status": "in-progress",
+  "status_evidence": "Decided 2026-11-29: every form label is 14px, weight 400, foreground, no text-transform. Done on branch fix/form-label-style (not merged yet): 12 per-page label copies removed (508 lines), pages use the shared form-stacked-label-compact layout, read-only captions in those grids match; checked in a browser before and after (screenshots in D:/petra_erp/css-shots). Left: many label texts are typed in capitals in the message files (about 2,470 English strings app-wide), so they still look uppercase; that is content, not CSS. Invoice, fulfillment and credit memo forms only open with an order or memo id and were not shot.",
   "evidence_level": "verified",
   "found": "2026-11-02",
   "source": "FRONTEND-BY-MODULE/07-shared.md",
@@ -32363,7 +32363,7 @@
   "theme": "Export rounds with `toFixed`; screen rounds with `Intl`  [LOW] [VERIFIED]  [size S]  (source IDs: fe-D44-6, fe-D42-8 (SUSPECT); highest severity LOW)",
   "set": "review-fe",
   "checked": {
-   "ref": "release_1.1.0@0b6ff235",
+   "ref": "fix/form-label-style",
    "date": "2026-11-29"
   },
   "steps": [
