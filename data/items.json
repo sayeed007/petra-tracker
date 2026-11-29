@@ -32350,8 +32350,8 @@
   "severity": "medium",
   "title": "Same \"stack label above control\" override copied into 15 CSS files",
   "summary": "The same 'label above the control' form styling is copied into many feature stylesheets with slightly different values, so required marks and spacing differ between forms.",
-  "status": "open",
-  "status_evidence": "Not changed: .ant-form-item-label overrides still appear in 13 feature CSS files and no shared stacked-label class exists (grep for app-form-stacked / app-compact-form finds none). Tidy-up only.",
+  "status": "decision",
+  "status_evidence": "Checked in a browser (11 form pages, computed styles): the form pages do NOT share one label style. Labels are 12px/500/dark on demand, order, customer; 14px/500 on receipt and customer deposit; 12px muted grey on sales return and refund; 14px/400 with no uppercase on vendor. A shared .form-stacked-label(-compact) already exists in globals.css. Merging the per-page blocks would change how these forms look, so it needs one decided label style first (recommended: 12px/500 dark uppercase, as demand/order/customer). Invoice, fulfillment and credit memo need an order/memo id to open, not compared. Screenshots: D:/petra_erp/css-shots.",
   "evidence_level": "verified",
   "found": "2026-11-02",
   "source": "FRONTEND-BY-MODULE/07-shared.md",
@@ -32363,8 +32363,8 @@
   "theme": "Export rounds with `toFixed`; screen rounds with `Intl`  [LOW] [VERIFIED]  [size S]  (source IDs: fe-D44-6, fe-D42-8 (SUSPECT); highest severity LOW)",
   "set": "review-fe",
   "checked": {
-   "ref": "frontend release_beta_1.0.0@05aecf15",
-   "date": "2026-11-13"
+   "ref": "release_1.1.0@0b6ff235",
+   "date": "2026-11-29"
   },
   "steps": [
    "Open the Customer, Vendor and Sales Order forms side by side and compare label spacing."

@@ -4487,5 +4487,11 @@
   "note": "Partly fixed on branch fix/shared-batch5 (not merged yet): signature designations are no longer cut at three lines (the page height already follows the line count). Left: a terms/signature block taller than one page is not split.",
   "ref": "fix/shared-batch5",
   "date": "2026-11-29"
+ },
+ "rv-fe:shared:54": {
+  "status": "decision",
+  "ref": "release_1.1.0@0b6ff235",
+  "date": "2026-11-29",
+  "note": "Checked in a browser (11 form pages, computed styles): the form pages do NOT share one label style. Labels are 12px/500/dark on demand, order, customer; 14px/500 on receipt and customer deposit; 12px muted grey on sales return and refund; 14px/400 with no uppercase on vendor. A shared .form-stacked-label(-compact) already exists in globals.css. Merging the per-page blocks would change how these forms look, so it needs one decided label style first (recommended: 12px/500 dark uppercase, as demand/order/customer). Invoice, fulfillment and credit memo need an order/memo id to open, not compared. Screenshots: D:/petra_erp/css-shots."
  }
 }
