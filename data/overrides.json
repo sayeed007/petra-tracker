@@ -4466,8 +4466,8 @@
  },
  "rv-fe:shared:39": {
   "status": "in-progress",
-  "note": "Partly fixed on branch fix/shared-batch4 (merged in release_1.1.0): buildDocx now rejects instead of throwing synchronously. Left: getLayout silently falls back to the standard layout (layouts register by import side effect, so throwing needs a browser check), English TAKA ONLY words, no complex-script font in Word.",
-  "ref": "fix/shared-batch4",
+  "note": "Partly fixed (buildDocx rejection merged in release_1.1.0; the rest on fix/shared-export-leftovers, not merged yet): Word documents now name Nirmala UI as the complex-script font so Bangla text is not left to Word's fallback; getLayout logs an error when an id is not registered instead of silently using the standard layout (it does not throw, because layouts register by import and a throw could break a working export). Left: the amount-in-words text is English (TAKA ONLY); a Bangla version needs a product decision on wording.",
+  "ref": "fix/shared-export-leftovers",
   "date": "2026-11-29"
  },
  "rv-fe:shared:55": {

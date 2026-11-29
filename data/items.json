@@ -33120,7 +33120,7 @@
   "title": "Small shared-export items",
   "summary": "A group of small defects in the shared document exports: amount in words is always English, a synchronous throw bypasses .catch, an unknown layout id silently uses the standard layout, and Bengali text in Word depends on the machine's fonts.",
   "status": "in-progress",
-  "status_evidence": "Partly fixed on branch fix/shared-batch4 (merged in release_1.1.0): buildDocx now rejects instead of throwing synchronously. Left: getLayout silently falls back to the standard layout (layouts register by import side effect, so throwing needs a browser check), English TAKA ONLY words, no complex-script font in Word.",
+  "status_evidence": "Partly fixed (buildDocx rejection merged in release_1.1.0; the rest on fix/shared-export-leftovers, not merged yet): Word documents now name Nirmala UI as the complex-script font so Bangla text is not left to Word's fallback; getLayout logs an error when an id is not registered instead of silently using the standard layout (it does not throw, because layouts register by import and a throw could break a working export). Left: the amount-in-words text is English (TAKA ONLY); a Bangla version needs a product decision on wording.",
   "evidence_level": "verified",
   "found": "2026-11-02",
   "source": "FRONTEND-BY-MODULE/07-shared.md",
@@ -33131,7 +33131,7 @@
   "theme": "Export rounds with `toFixed`; screen rounds with `Intl`  [LOW] [VERIFIED]  [size S]  (source IDs: fe-D44-6, fe-D42-8 (SUSPECT); highest severity LOW)",
   "set": "review-fe",
   "checked": {
-   "ref": "fix/shared-batch4",
+   "ref": "fix/shared-export-leftovers",
    "date": "2026-11-29"
   },
   "steps": [
