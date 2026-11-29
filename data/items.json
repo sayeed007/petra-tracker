@@ -33874,8 +33874,8 @@
   "severity": "low",
   "title": "Forward-upstream response helper copied four times",
   "summary": "The code that streams a backend file response to the browser is copied in about five route files, so a header fix has to be made five times and the copies already differ.",
-  "status": "still-bug",
-  "status_evidence": "Still present: no src/app/api/_stream.ts exists; the forward-upstream logic is still copied in api/export/_utils.ts, api/sales/_pdf-proxy.ts, media/[id]/preview/route.ts and others.",
+  "status": "in-progress",
+  "status_evidence": "Fixed on branch fix/shared-forward-helper (not merged yet): export, sales PDF and the quotation sample-template routes now share one buildFileResponse (src/app/api/_file-response.ts); 100 lines of copies gone. The two media routes were left separate on purpose: they cache for a day, forward Range headers and always send content-length, which the file downloads must not do.",
   "evidence_level": "verified",
   "found": "2026-11-02",
   "source": "FRONTEND-BY-MODULE/07-shared.md",
@@ -33886,8 +33886,8 @@
   "theme": "Export rounds with `toFixed`; screen rounds with `Intl`  [LOW] [VERIFIED]  [size S]  (source IDs: fe-D44-6, fe-D42-8 (SUSPECT); highest severity LOW)",
   "set": "review-fe",
   "checked": {
-   "ref": "frontend release_beta_1.0.0@05aecf15",
-   "date": "2026-11-13"
+   "ref": "fix/shared-forward-helper",
+   "date": "2026-11-29"
   },
   "steps": [
    "Read the five route files and compare the forwarded headers."

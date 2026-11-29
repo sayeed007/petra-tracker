@@ -4493,5 +4493,11 @@
   "ref": "fix/form-label-style",
   "date": "2026-11-29",
   "note": "Decided 2026-11-29: every form label is 14px, weight 400, foreground, no text-transform. Done on branch fix/form-label-style (merged in release_1.1.0): 12 per-page label copies removed (508 lines), pages use the shared form-stacked-label-compact layout, read-only captions in those grids match; checked in a browser before and after (screenshots in D:/petra_erp/css-shots). Left: many label texts are typed in capitals in the message files (about 2,470 English strings app-wide), so they still look uppercase; that is content, not CSS. Invoice, fulfillment and credit memo forms only open with an order or memo id and were not shot."
+ },
+ "rv-fe:shared:64": {
+  "status": "in-progress",
+  "ref": "fix/shared-forward-helper",
+  "date": "2026-11-29",
+  "note": "Fixed on branch fix/shared-forward-helper (not merged yet): export, sales PDF and the quotation sample-template routes now share one buildFileResponse (src/app/api/_file-response.ts); 100 lines of copies gone. The two media routes were left separate on purpose: they cache for a day, forward Range headers and always send content-length, which the file downloads must not do."
  }
 }
