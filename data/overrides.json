@@ -4507,9 +4507,9 @@
   "note": "Partly fixed on branch fix/shared-globals-dead-css (not merged yet): the two unused blocks the item named are gone (100 lines): .app-secondary-nav-link (no component uses the class) and .app-tabs-card, whose fixed 50rem tab minimum is what forced horizontal scrolling on phones; nothing referenced it, so no screen changes. Checked every other class in globals.css for use; the rest are used. Left: the feature-specific rules that still carry !important (about 90) would each need a browser check, so they are left for the feature owners."
  },
  "rv-fe:shared:61": {
-  "status": "decision",
-  "ref": "frontend release_1.1.0",
+  "status": "fixed",
+  "ref": "fix/dark-primary-button",
   "date": "2026-11-29",
-  "note": "Checked 2026-11-29. Language switcher: the labels 'English' and 'বাংলা (Bengali)' are language names written in their own language plus the English name; that is the usual convention (a reader who cannot read the current language can still find theirs), so no change. Button colour: --button-primary-bg is #1d1e25 in both themes, on a dark surface of #171717 / page #0a0a0a, so primary buttons nearly vanish in dark mode. It is a design-token choice (which dark colour, and white or dark text on it), waiting for a decision."
+  "note": "Fixed on branch fix/dark-primary-button (not merged yet): in dark mode the primary button uses the brand accent (#ff5a70) with dark text (#1d1e25) instead of #1d1e25 on a #171717 surface, so Save and similar buttons are visible; hover and active use the accent's hover/active shades. Light mode is unchanged. Checked in a dark-mode browser (sales order form; screenshots in D:/petra_erp/css-shots/dark-*.png). The language-switcher labels are kept (native name plus English name)."
  }
 }
