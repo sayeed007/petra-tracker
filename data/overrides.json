@@ -3289,16 +3289,16 @@
   "date": "2026-11-26"
  },
  "rv-fe:shared:45": {
-  "status": "in-progress",
-  "note": "Fixed on branch fix/shared-settings-batch1 (not merged yet): the trade discount schema now refuses an end date before the start date, in flat and slab mode alike (settings/sales/schema.ts, path effectiveTo). Covered by schema.test.ts.",
-  "ref": "fix/shared-settings-batch1",
-  "date": "2026-11-26"
+  "status": "fixed",
+  "note": "Merged in release_1.1.0: a trade discount that ends before it starts is refused, flat and slab (schema test).",
+  "ref": "release_1.1.0@0b6ff235",
+  "date": "2026-11-29"
  },
  "rv-fe:shared:44": {
-  "status": "in-progress",
-  "note": "Fixed on branch fix/shared-settings-batch1 (not merged yet): volume-tier minimum quantities must now rise from one tier to the next (new message minQtyAfterPrevious, en and bn). The percent and positive-value checks were already in place. Covered by schema.test.ts.",
-  "ref": "fix/shared-settings-batch1",
-  "date": "2026-11-26"
+  "status": "fixed",
+  "note": "Merged in release_1.1.0: volume-tier minimum quantities must rise from tier to tier (schema test).",
+  "ref": "release_1.1.0@0b6ff235",
+  "date": "2026-11-29"
  },
  "rv-fe:shared:46": {
   "status": "wontfix",
@@ -3307,22 +3307,22 @@
   "date": "2026-11-26"
  },
  "rv-fe:shared:49": {
-  "status": "in-progress",
-  "note": "Fixed on branch fix/shared-settings-batch1 (not merged yet): a new shared AppDraftNumberInput keeps the text as typed while it still means the same number, so typing 0 on the way to 0.5 is no longer wiped. Used for the proforma invoice quantity, unit price and VAT rate, the vendor return quantity and the multi-select inventory dialog quantity.",
-  "ref": "fix/shared-settings-batch1",
-  "date": "2026-11-26"
+  "status": "fixed",
+  "note": "Merged in release_1.1.0: AppDraftNumberInput keeps the typed text (leading 0, trailing dot) in the PI, vendor return and Add Multiple quantity/price fields.",
+  "ref": "release_1.1.0@0b6ff235",
+  "date": "2026-11-29"
  },
  "rv-fe:shared:16": {
-  "status": "in-progress",
-  "note": "Choosing another action or closing the editor asks before unsaved edits are thrown away (merged in release_1.1.0, fix/shared-settings-batch1). Follow-up on fix/email-unsaved-warning (not merged yet): closing the editor clears its unsaved flag, closing or reloading the tab shows the browser prompt, and clicking an in-app link asks 'Discard your changes?'. The browser Back button is not covered (no official Next.js hook). Not browser-tested here: the page needs the notification service.",
-  "ref": "fix/email-unsaved-warning",
-  "date": "2026-11-26"
+  "status": "fixed",
+  "note": "Merged in release_1.1.0 (fix/email-unsaved-warning): unsaved edits ask before another template, closing the editor or an in-app link; closing/reloading the tab shows the browser prompt. Browser Back is not covered (no official Next.js hook). Not browser-tested here: the page needs the notification service.",
+  "ref": "release_1.1.0@0b6ff235",
+  "date": "2026-11-29"
  },
  "rv-fe:shared:50": {
-  "status": "in-progress",
-  "note": "Fixed on branch fix/shared-settings-batch1 (not merged yet): saving the currency list keeps the effective date of every rate that did not change; only a new or edited rate is dated today. The rate of 0 was already refused.",
-  "ref": "fix/shared-settings-batch1",
-  "date": "2026-11-26"
+  "status": "fixed",
+  "note": "Merged in release_1.1.0: saving the currency list keeps the effective date of every unchanged rate.",
+  "ref": "release_1.1.0@0b6ff235",
+  "date": "2026-11-29"
  },
  "rv-fe:shared:47": {
   "status": "decision",
@@ -3349,28 +3349,28 @@
   "date": "2026-11-26"
  },
  "rv-fe:shared:30": {
-  "status": "in-progress",
-  "note": "Fixed on branch fix/shared-batch3 (not merged yet): 'last period one quarter ago' and 'same period last quarter' step back by the calendar's own quarter length (3 monthly periods, 4 on thirteen four-week periods, 1 on quarterly periods) instead of a fixed 3. Covered by presets.test.ts.",
-  "ref": "fix/shared-batch3",
-  "date": "2026-11-26"
+  "status": "fixed",
+  "note": "Merged in release_1.1.0: the quarter presets step back by the calendar's own quarter length (tests).",
+  "ref": "release_1.1.0@0b6ff235",
+  "date": "2026-11-29"
  },
  "rv-fe:shared:37": {
-  "status": "in-progress",
-  "note": "Fixed on branch fix/shared-batch3 (not merged yet): the text and CSV previews read only the start of the file (shared/utils/read-text-head.ts) and stop downloading there; an XLSX larger than 25 MB, declared by its size or Content-Length, shows 'too large to preview, download it' instead of freezing the tab. Covered by read-text-head.test.ts.",
-  "ref": "fix/shared-batch3",
-  "date": "2026-11-26"
+  "status": "fixed",
+  "note": "Merged in release_1.1.0: text/CSV previews read only the start; an XLSX over 25 MB is refused even when the response has no content-length (counted as it arrives; test).",
+  "ref": "release_1.1.0@0b6ff235",
+  "date": "2026-11-29"
  },
  "rv-fe:shared:59": {
   "status": "in-progress",
-  "note": "Partly fixed on branch fix/shared-batch3 (not merged yet): shared/export/use-export-texts.ts now reads the shared CURRENCY_SYMBOLS table instead of its own copy. The claim about shared/utils/url.ts was wrong: every helper in it is reached through buildUrl, which lot-breakdown-list uses, so nothing there is dead.",
-  "ref": "fix/shared-batch3",
-  "date": "2026-11-26"
+  "note": "Partly fixed on branch fix/shared-batch3 (merged in release_1.1.0): shared/export/use-export-texts.ts now reads the shared CURRENCY_SYMBOLS table instead of its own copy. The claim about shared/utils/url.ts was wrong: every helper in it is reached through buildUrl, which lot-breakdown-list uses, so nothing there is dead.",
+  "ref": "release_1.1.0@0b6ff235",
+  "date": "2026-11-29"
  },
  "rv-fe:shared:57": {
   "status": "in-progress",
-  "note": "Partly fixed on branch fix/shared-batch3 (not merged yet): the login headline goes through the auth messages (en and bn). The requisition number was already fixed (prNo is empty and the form words it). The login gradient is the brand's login art and was left as it is.",
-  "ref": "fix/shared-batch3",
-  "date": "2026-11-26"
+  "note": "Partly fixed on branch fix/shared-batch3 (merged in release_1.1.0): the login headline goes through the auth messages (en and bn). The requisition number was already fixed (prNo is empty and the form words it). The login gradient is the brand's login art and was left as it is.",
+  "ref": "release_1.1.0@0b6ff235",
+  "date": "2026-11-29"
  },
  "rv-fe:shared:26": {
   "status": "fixed",
@@ -3397,10 +3397,10 @@
   "date": "2026-11-26"
  },
  "rv-fe:shared:29": {
-  "status": "in-progress",
-  "ref": "fix/shared-batch3",
-  "date": "2026-11-26",
-  "note": "Decision 2026-11-26 (product owner): show a dash. Done on branch fix/shared-batch3 (not merged yet): a single AppSelect whose value none of the options carries shows a dash instead of the raw id (shared/components/ui/app-select.tsx, helper app-select-options.ts with tests); multiple and tags selects and labelInValue keep their own display."
+  "status": "fixed",
+  "ref": "release_1.1.0@0b6ff235",
+  "date": "2026-11-29",
+  "note": "Merged in release_1.1.0: an AppSelect value that is not in the options shows a dash (product decision 2026-11-26)."
  },
  "rv-fe:settings-platform:17": {
   "status": "wontfix",
@@ -4433,5 +4433,41 @@
   "note": "Re-checked on backend release_1.1.0: fixed. Live: created a TERRITORY with no userId (201), PUT rename -> 200 with the new name.",
   "ref": "backend release_1.1.0@5be512f02",
   "date": "2026-11-26"
+ },
+ "rv-fe:shared:27": {
+  "status": "in-progress",
+  "note": "Fixed on branch fix/shared-batch4 (not merged yet): both approval components use one ApprovalCycleBadge, so an approved attempt is green in both and the status is a readable label. The two components themselves are still two.",
+  "ref": "fix/shared-batch4",
+  "date": "2026-11-29"
+ },
+ "rv-fe:shared:28": {
+  "status": "in-progress",
+  "note": "Fixed on branch fix/shared-batch4 (not merged yet): clearing the category select returns the all-value instead of an empty string. The raw load error was already replaced by the common message.",
+  "ref": "fix/shared-batch4",
+  "date": "2026-11-29"
+ },
+ "rv-fe:shared:52": {
+  "status": "in-progress",
+  "note": "Partly fixed on branch fix/shared-batch4 (not merged yet): one shared firstParam (shared/utils/search-params.ts) replaces 23 local copies. Left: material-requisition/query.ts and the trimming variants in purchase/vendor/new and sales-demand/customer/new, and the page-param parsing itself.",
+  "ref": "fix/shared-batch4",
+  "date": "2026-11-29"
+ },
+ "rv-fe:shared:58": {
+  "status": "in-progress",
+  "note": "Partly fixed on branch fix/shared-batch4 (not merged yet): the two dead bn-only safetyStockLevel keys are gone, so en and bn now match key for key. Left: about 80 unused English-only keys under settings.system.yearEndClosing and demo option names in inventory-warehouse (not removed without a product check).",
+  "ref": "fix/shared-batch4",
+  "date": "2026-11-29"
+ },
+ "rv-fe:shared:62": {
+  "status": "in-progress",
+  "note": "Partly fixed on branch fix/shared-batch4 (not merged yet): the email list View and attachment links are real buttons; the progress bar has one warning tone, a rounded percent and a theme text colour.",
+  "ref": "fix/shared-batch4",
+  "date": "2026-11-29"
+ },
+ "rv-fe:shared:39": {
+  "status": "in-progress",
+  "note": "Partly fixed on branch fix/shared-batch4 (not merged yet): buildDocx now rejects instead of throwing synchronously. Left: getLayout silently falls back to the standard layout (layouts register by import side effect, so throwing needs a browser check), English TAKA ONLY words, no complex-script font in Word.",
+  "ref": "fix/shared-batch4",
+  "date": "2026-11-29"
  }
 }
