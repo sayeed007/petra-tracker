@@ -33804,8 +33804,8 @@
   "severity": "low",
   "title": "Shared UI icon, close button and a11y items",
   "summary": "Small shared UI problems: some fixed (the form close button works from a bookmark) but the language switcher label is English and the primary button colour is not themed for dark mode.",
-  "status": "in-progress",
-  "status_evidence": "Partly fixed: app-form-page-header.tsx l.16,26,52 has fallbackHref and a history check. Still open: language-switcher.tsx:30 label 'বাংলা (Bengali)', and --button-primary-bg has the same value in light and dark (globals.css l.68,119).",
+  "status": "decision",
+  "status_evidence": "Checked 2026-11-29. Language switcher: the labels 'English' and 'বাংলা (Bengali)' are language names written in their own language plus the English name; that is the usual convention (a reader who cannot read the current language can still find theirs), so no change. Button colour: --button-primary-bg is #1d1e25 in both themes, on a dark surface of #171717 / page #0a0a0a, so primary buttons nearly vanish in dark mode. It is a design-token choice (which dark colour, and white or dark text on it), waiting for a decision.",
   "evidence_level": "unknown",
   "found": "2026-11-02",
   "source": "FRONTEND-BY-MODULE/07-shared.md",
@@ -33819,8 +33819,8 @@
   "theme": "Export rounds with `toFixed`; screen rounds with `Intl`  [LOW] [VERIFIED]  [size S]  (source IDs: fe-D44-6, fe-D42-8 (SUSPECT); highest severity LOW)",
   "set": "review-fe",
   "checked": {
-   "ref": "frontend release_beta_1.0.0@05aecf15",
-   "date": "2026-11-13"
+   "ref": "frontend release_1.1.0",
+   "date": "2026-11-29"
   },
   "steps": [
    "Open a form from a pasted URL and click X (works).",
