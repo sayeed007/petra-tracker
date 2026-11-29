@@ -4448,13 +4448,13 @@
  },
  "rv-fe:shared:52": {
   "status": "in-progress",
-  "note": "Partly fixed (shared-batch4 merged; fix/shared-leftovers not merged yet): one shared firstParam replaces all local copies except the two that trim and default to an empty string (purchase/vendor/new, sales-demand/customer/new), which have different behaviour on purpose. Left: the page-param parsing itself.",
+  "note": "Partly fixed (shared-batch4 merged; fix/shared-leftovers merged in release_1.1.0): one shared firstParam replaces all local copies except the two that trim and default to an empty string (purchase/vendor/new, sales-demand/customer/new), which have different behaviour on purpose. Left: the page-param parsing itself.",
   "ref": "fix/shared-leftovers",
   "date": "2026-11-29"
  },
  "rv-fe:shared:58": {
-  "status": "in-progress",
-  "note": "Fixed on branch fix/shared-leftovers (not merged yet): the whole unused settings.system.yearEndClosing message block (111 keys, en and bn) is removed; the period-end screens read accounting.periodEnd and nothing referenced it. Left: demo option names in inventory-warehouse (kept until a product check).",
+  "status": "fixed",
+  "note": "Fixed on branch fix/shared-leftovers (merged in release_1.1.0): the whole unused settings.system.yearEndClosing message block (111 keys, en and bn) is removed; the period-end screens read accounting.periodEnd and nothing referenced it. Left: demo option names in inventory-warehouse (kept until a product check).",
   "ref": "fix/shared-leftovers",
   "date": "2026-11-29"
  },
@@ -4466,19 +4466,19 @@
  },
  "rv-fe:shared:39": {
   "status": "in-progress",
-  "note": "Partly fixed (buildDocx rejection merged in release_1.1.0; the rest on fix/shared-export-leftovers, not merged yet): Word documents now name Nirmala UI as the complex-script font so Bangla text is not left to Word's fallback; getLayout logs an error when an id is not registered instead of silently using the standard layout (it does not throw, because layouts register by import and a throw could break a working export). The Bangla amount in words (টাকা … মাত্র।) already existed for sales documents; purchase and journal documents now pass the locale too (branch fix/amount-in-words-bn, not merged yet).",
+  "note": "Partly fixed (buildDocx rejection merged in release_1.1.0; the rest on fix/shared-export-leftovers, merged in release_1.1.0): Word documents now name Nirmala UI as the complex-script font so Bangla text is not left to Word's fallback; getLayout logs an error when an id is not registered instead of silently using the standard layout (it does not throw, because layouts register by import and a throw could break a working export). The Bangla amount in words (টাকা … মাত্র।) already existed for sales documents; purchase and journal documents now pass the locale too (branch fix/amount-in-words-bn, merged in release_1.1.0).",
   "ref": "fix/shared-export-leftovers",
   "date": "2026-11-29"
  },
  "rv-fe:shared:55": {
   "status": "fixed",
-  "note": "Fixed on branch fix/shared-leftovers (not merged yet): the 23 inline customize-columns headers use the shared CustomizeColumnsHeader (new centered option for centred columns); unused imports and the tCommon hooks they left behind are gone. The 6 left-aligned copies now render as inline-flex like the rest.",
+  "note": "Fixed on branch fix/shared-leftovers (merged in release_1.1.0): the 23 inline customize-columns headers use the shared CustomizeColumnsHeader (new centered option for centred columns); unused imports and the tCommon hooks they left behind are gone. The 6 left-aligned copies now render as inline-flex like the rest.",
   "ref": "fix/shared-leftovers",
   "date": "2026-11-29"
  },
  "rv-fe:shared:56": {
   "status": "fixed",
-  "note": "Fixed on branch fix/shared-access-dto (not merged yet): one UserAccessResponseDto in erp-api/auth/access, now with roleNames (the backend sends it); the account facade imports it instead of keeping a looser copy. Dead ApArRegister types and getStatusColor went in batch 5. isRead/read are both kept on purpose (backend may send either).",
+  "note": "Fixed on branch fix/shared-access-dto (merged in release_1.1.0): one UserAccessResponseDto in erp-api/auth/access, now with roleNames (the backend sends it); the account facade imports it instead of keeping a looser copy. Dead ApArRegister types and getStatusColor went in batch 5. isRead/read are both kept on purpose (backend may send either).",
   "ref": "fix/shared-access-dto",
   "date": "2026-11-29"
  },
@@ -4495,28 +4495,28 @@
   "note": "Decided 2026-11-29: every form label is 14px, weight 400, foreground, no text-transform. Done on branch fix/form-label-style (merged in release_1.1.0): 12 per-page label copies removed (508 lines), pages use the shared form-stacked-label-compact layout, read-only captions in those grids match; checked in a browser before and after (screenshots in D:/petra_erp/css-shots). Left: many label texts are typed in capitals in the message files (about 2,470 English strings app-wide), so they still look uppercase; that is content, not CSS. Invoice, fulfillment and credit memo forms only open with an order or memo id and were not shot."
  },
  "rv-fe:shared:64": {
-  "status": "in-progress",
+  "status": "fixed",
   "ref": "fix/shared-forward-helper",
   "date": "2026-11-29",
-  "note": "Fixed on branch fix/shared-forward-helper (not merged yet): export, sales PDF and the quotation sample-template routes now share one buildFileResponse (src/app/api/_file-response.ts); 100 lines of copies gone. The two media routes were left separate on purpose: they cache for a day, forward Range headers and always send content-length, which the file downloads must not do."
+  "note": "Fixed on branch fix/shared-forward-helper (merged in release_1.1.0): export, sales PDF and the quotation sample-template routes now share one buildFileResponse (src/app/api/_file-response.ts); 100 lines of copies gone. The two media routes were left separate on purpose: they cache for a day, forward Range headers and always send content-length, which the file downloads must not do."
  },
  "rv-fe:shared:53": {
   "status": "in-progress",
   "ref": "fix/shared-globals-dead-css",
   "date": "2026-11-29",
-  "note": "Partly fixed on branch fix/shared-globals-dead-css (not merged yet): the two unused blocks the item named are gone (100 lines): .app-secondary-nav-link (no component uses the class) and .app-tabs-card, whose fixed 50rem tab minimum is what forced horizontal scrolling on phones; nothing referenced it, so no screen changes. Checked every other class in globals.css for use; the rest are used. Left: the feature-specific rules that still carry !important (about 90) would each need a browser check, so they are left for the feature owners."
+  "note": "Partly fixed on branch fix/shared-globals-dead-css (merged in release_1.1.0): the two unused blocks the item named are gone (100 lines): .app-secondary-nav-link (no component uses the class) and .app-tabs-card, whose fixed 50rem tab minimum is what forced horizontal scrolling on phones; nothing referenced it, so no screen changes. Checked every other class in globals.css for use; the rest are used. Left: the feature-specific rules that still carry !important (about 90) would each need a browser check, so they are left for the feature owners."
  },
  "rv-fe:shared:61": {
   "status": "fixed",
   "ref": "fix/dark-primary-button",
   "date": "2026-11-29",
-  "note": "Fixed on branch fix/dark-primary-button (not merged yet): in dark mode the primary button uses the brand accent (#ff5a70) with dark text (#1d1e25) instead of #1d1e25 on a #171717 surface, so Save and similar buttons are visible; hover and active use the accent's hover/active shades. Light mode is unchanged. Checked in a dark-mode browser (sales order form; screenshots in D:/petra_erp/css-shots/dark-*.png). The language-switcher labels are kept (native name plus English name)."
+  "note": "Fixed on branch fix/dark-primary-button (merged in release_1.1.0): in dark mode the primary button uses the brand accent (#ff5a70) with dark text (#1d1e25) instead of #1d1e25 on a #171717 surface, so Save and similar buttons are visible; hover and active use the accent's hover/active shades. Light mode is unchanged. Checked in a dark-mode browser (sales order form; screenshots in D:/petra_erp/css-shots/dark-*.png). The language-switcher labels are kept (native name plus English name)."
  },
  "rv-fe:shared:32": {
-  "status": "in-progress",
+  "status": "fixed",
   "ref": "fix/pdf-row-limit",
   "date": "2026-11-29",
-  "note": "Decision 2026-11-29 (owner): no background worker, keep it simple. A PDF export holds up to 500 rows; above that the user gets a message pointing to Excel (and to narrowing the filters), and no file is built. Done on branch fix/pdf-row-limit (not merged yet). Excel has no such limit. fetchAllPages truncation was fixed earlier."
+  "note": "Decision 2026-11-29 (owner): no background worker, keep it simple. A PDF export holds up to 500 rows; above that the user gets a message pointing to Excel (and to narrowing the filters), and no file is built. Done on branch fix/pdf-row-limit (merged in release_1.1.0). Excel has no such limit. fetchAllPages truncation was fixed earlier."
  },
  "rv-fe:shared:63": {
   "status": "wontfix",
@@ -4525,9 +4525,9 @@
   "note": "Decision 2026-11-29 (owner): no CI. The self-hosted GitLab has stalled on pipelines before, so every merge is verified by hand (lint, tsc, test, build on the branch). The husky pre-commit hook runs prettier only. The pnpm test script covers all test files; a few tests were already failing before the 2026-11 batches."
  },
  "rv-fe:shared:43": {
-  "status": "in-progress",
+  "status": "fixed",
   "ref": "fix/pdf-row-limit",
   "date": "2026-11-29",
-  "note": "Decision 2026-11-29 (owner), on branch fix/pdf-row-limit (second commit, not merged yet): a record the backend sends without a status shows '-' and offers no approve/reject (it is no longer treated as pending); quantities are no longer added across units: the list cell shows per-unit totals ('2 kg, 3 pcs', first three units then '+N') and the printed document leaves the quantity total empty when units differ. Posting period: the form derives it from the date picker (read-only), so the one-month rewrite is by design."
+  "note": "Decision 2026-11-29 (owner), on branch fix/pdf-row-limit (second commit, merged in release_1.1.0): a record the backend sends without a status shows '-' and offers no approve/reject (it is no longer treated as pending); quantities are no longer added across units: the list cell shows per-unit totals ('2 kg, 3 pcs', first three units then '+N') and the printed document leaves the quantity total empty when units differ. Posting period: the form derives it from the date picker (read-only), so the one-month rewrite is by design."
  }
 }
