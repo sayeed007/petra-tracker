@@ -240,10 +240,10 @@
   "date": "2026-11-30"
  },
  "sales:B12": {
-  "status": "still-bug",
+  "status": "wontfix",
   "note": "SalesDemandMapper.toLineEntity:137 setTotalValue(dto.getTotalValue()); never recomputed from qty*unitPrice in demand/order create paths (SalesOrderMapper:367 same). | Repro: POST /api/sales/demands line 3 x 8.00 with totalValue 999: stored 999.",
   "ref": "321870e96",
-  "date": "2026-11-09"
+  "date": "2026-11-30"
  },
  "sales:B13": {
   "status": "still-bug",
@@ -270,10 +270,10 @@
   "date": "2026-11-30"
  },
  "saleschain:SC-6": {
-  "status": "still-bug",
+  "status": "fixed",
   "note": "PricingSchemeDomainService reward validation (:448-495) is null-checks only; no range/sign checks on discount, cashback, buyQty/freeQty; no DB CHECK. | Repro: POST /api/sales/pricing-schemes PROMO buyQty 0 or negative values: 201.",
   "ref": "321870e96",
-  "date": "2026-11-09"
+  "date": "2026-11-30"
  },
  "saleschain:SC-7": {
   "status": "fixed",

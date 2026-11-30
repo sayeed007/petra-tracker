@@ -7129,8 +7129,8 @@
   "severity": "medium",
   "title": "Asset type accounts barely validated (accumulated = asset account, expense = bank)",
   "summary": "An asset type can be saved with the accumulated-depreciation account equal to the asset account, or with a bank account as the depreciation expense account. The wrong setup is only found when the first asset of that type is created.",
-  "status": "still-bug",
-  "status_evidence": "visible in code: AssetTypeDomainService validation (~l.262-270) calls requirePostingAccount(..., null) for accumulated and expense accounts (no account-type check) and has no 'must differ from asset account' rule; only requireSameBook.",
+  "status": "fixed",
+  "status_evidence": "Re-checked 2026-11-30. AssetTypeDomainService.validateCommonFields (l.271-309, create and update): accumulated account must differ from the asset account, be FIXED_ASSET and contra; expense account must be INDIRECT_EXPENSE, so a bank account is refused.",
   "evidence_level": "verified",
   "found": "2026-10-29",
   "source": "Assets #4 (A-07, A-08)",
@@ -7143,8 +7143,8 @@
   "theme": "",
   "set": "notes-A",
   "checked": {
-   "ref": "deployment/dev@b2597ef11",
-   "date": "2026-11-13"
+   "ref": "backend release_1.1.0@7b61c5518",
+   "date": "2026-11-30"
   },
   "steps": [
    "POST /api/accounting/asset-types with accumulatedDepreciationAccountId = assetAccountId.",
@@ -7163,8 +7163,8 @@
   "severity": "medium",
   "title": "WRITE_OFF disposal accepted with proceeds 500",
   "summary": "A write-off disposal is accepted with proceeds of 500, although a write-off by definition brings nothing in. The books then show money received for a write-off.",
-  "status": "still-bug",
-  "status_evidence": "visible in code: FixedAssetDomainService.dispose (~l.1194-1310) checks proceeds >= 0 only; there is no rule tying WRITE_OFF to zero proceeds.",
+  "status": "fixed",
+  "status_evidence": "Re-checked 2026-11-30. FixedAssetDomainService:1292 rejects WRITE_OFF with proceeds above 0; a SALE with zero proceeds is rejected too (l.1306).",
   "evidence_level": "verified",
   "found": "2026-10-29",
   "source": "Assets #3 (A-71)",
@@ -7177,8 +7177,8 @@
   "theme": "",
   "set": "notes-A",
   "checked": {
-   "ref": "deployment/dev@b2597ef11",
-   "date": "2026-11-13"
+   "ref": "backend release_1.1.0@7b61c5518",
+   "date": "2026-11-30"
   },
   "steps": [
    "POST /api/accounting/fixed-assets/{id}/dispose with disposalMethod WRITE_OFF and disposalProceeds 500."
@@ -20656,8 +20656,8 @@
   "severity": "high",
   "title": "Demand gates and status come from the request",
   "summary": "A sales rep can send the coordination gate flags (payment, quantity, VAT validated, verified amount) in the create or edit request body. The demand then arrives with gates already passed, so the coordinator checks that protect credit and stock are skipped. Only the credit gate is now computed by the server.",
-  "status": "still-bug",
-  "status_evidence": "SalesDemandDomainService.updateFields:961-965 and SalesDemandMapper.toEntity:36-40 copy gate flags from request; applyCreateDefaults does not reset them; DTO has no read-only. No guard found. | Repro: POST /api/sales/demands with paymentValidated, quantityValidated, creditLimitChecked all true: gates pass unverified (isCoordinationReady true).",
+  "status": "wontfix",
+  "status_evidence": "Partly fixed (re-checked 2026-11-30): the request can no longer set the gates, status is forced to PENDING_COORDINATION and the payment gate is waived only when no amount exists. Still open: paymentVerifiedAmount is copied from the request, and PUT with gateVerificationRequired=false (SalesDemandController:81, needs only sales.demand.edit) keeps every passed gate while lines and amount change. Suggested: allow that flag only for coordinators. || Owner/UI check 2026-11-30: gateVerificationRequired=false is used by our own screen (QTY Validation > Add Item, addSalesDemandLines): the coordinator adds lines and the demand keeps its gates while the server re-works totals. So it is a feature. Remaining gap is only that the API accepts it from anyone with sales.demand.edit; restricting it to coordinators would close that, not needed now.",
   "evidence_level": "verified",
   "found": "2026-11-02",
   "source": "BACKEND-BY-MODULE/03-sales.md",
@@ -20669,8 +20669,8 @@
   "theme": "",
   "set": "review-be",
   "checked": {
-   "ref": "321870e96",
-   "date": "2026-11-09"
+   "ref": "owner decision 2026-11-30",
+   "date": "2026-11-30"
   },
   "steps": [
    "POST /api/sales/demands (multipart form) for a customer, with paymentValidated=true, quantityValidated=true, vatValidated=true and paymentVerifiedAmount set.",
@@ -20690,8 +20690,8 @@
   "severity": "high",
   "title": "Approval workflow can be skipped with one JSON field",
   "summary": "The order create request carries a field orderCompletionDecision. If the caller sets it to PENDING_FULFILLMENT the order is approved straight away, even when an approval workflow is configured. Anyone with only the create permission can approve their own order and bypass the credit and price review.",
-  "status": "still-bug",
-  "status_evidence": "SalesOrderMapper.toEntity:66 copies orderCompletionDecision; SalesOrderDomainService.handleCreateDependencies:535 approves without workflow. No permission check on the field. | Repro: POST /api/sales/orders with only sales.order.create and orderCompletionDecision=PENDING_FULFILLMENT: order APPROVED at once, no task.",
+  "status": "wontfix",
+  "status_evidence": "Re-checked 2026-11-30. NOT fixed (developer comment is only a dot): SalesOrderMapper:66 copies orderCompletionDecision; with PENDING_FULFILLMENT, SalesOrderDomainService:541-543 calls completeWithoutWorkflow(), so the order is approved with no workflow and no permission check. || Owner decision 2026-11-30: by design. The client wants some orders to skip the approval flow for faster delivery (orderCompletionDecision). Open point for later: today any user who can create an order can use it; restricting it to a permission would keep the feature and close the risk. || Owner confirmed 2026-11-30: leave as is for now (no separate permission yet).",
   "evidence_level": "verified",
   "found": "2026-11-02",
   "source": "BACKEND-BY-MODULE/03-sales.md",
@@ -20702,8 +20702,8 @@
   "theme": "",
   "set": "review-be",
   "checked": {
-   "ref": "",
-   "date": "2026-11-09"
+   "ref": "owner decision 2026-11-30",
+   "date": "2026-11-30"
   },
   "steps": [
    "As a user with sales.order.create only (no approve permission), make sure an active sales order submit workflow exists.",
@@ -20806,8 +20806,8 @@
   "severity": "high",
   "title": "Item return quantities and prices are never validated",
   "summary": "A sales return now cannot exceed what was shipped, but the return line still accepts its own unit price and tax rate in the request. That price drives the credit memo and the refund, so a clerk can return goods at a higher price than the customer paid.",
-  "status": "still-bug",
-  "status_evidence": "Qty fixed (ItemReturnDomainService.validateLines now called, cumulative cap, no dups, >0). Still open: line unitPrice/taxRate override accepted, ItemReturnMapper.toLineEntity:93-94. | Repro: POST /api/sales/item-returns with a line unitPrice far above the order line price: saved, return amount and credit follow it.",
+  "status": "wontfix",
+  "status_evidence": "Re-checked 2026-11-30. Price/tax part NOT fixed: quantity is validated, but ItemReturnMapper:93-95 still lets the request's unitPrice and taxRate override the order line, so return value, credit and refund follow the typed price. Suggested: always value a return at the original order-line price. || Owner decision 2026-11-30: by design, same client request as the credit memo: the client sets the return price and VAT.",
   "evidence_level": "verified",
   "found": "2026-11-02",
   "source": "BACKEND-BY-MODULE/03-sales.md",
@@ -20818,8 +20818,8 @@
   "theme": "",
   "set": "review-be",
   "checked": {
-   "ref": "5113a9e19",
-   "date": "2026-11-09"
+   "ref": "owner decision 2026-11-30",
+   "date": "2026-11-30"
   },
   "steps": [
    "Deliver and ship 10 units of an item at 8.00.",
@@ -20956,8 +20956,8 @@
   "severity": "high",
   "title": "Gate-out verify can consume stock twice",
   "summary": "If two gate officers (or a double click) verify the same gate pass at the same moment, both see AWAITING_GATE_OUT and both consume the stock reservation. On-hand quantity drops twice and two SALE ledger rows are written for one dispatch.",
-  "status": "still-bug",
-  "status_evidence": "document/gatepass/service/GatePassService.verifyAndRelease:85 plain findById, no lock/@Version on gate pass or header; consumeReservations reads ACTIVE reservations unlocked, so a racing verify subtracts stock again. | Repro: Two concurrent gate-out verifies for the same AWAITING_GATE_OUT pass: both consume, onHand reduced twice.",
+  "status": "fixed",
+  "status_evidence": "Re-checked 2026-11-30. GatePassService:86 loads the pass with a PESSIMISTIC_WRITE lock (findByIdForUpdate) before the status check; a second concurrent verify blocks and then fails.",
   "evidence_level": "likely",
   "found": "2026-11-02",
   "source": "BACKEND-BY-MODULE/03-sales.md",
@@ -20968,8 +20968,8 @@
   "theme": "",
   "set": "review-be",
   "checked": {
-   "ref": "321870e96",
-   "date": "2026-11-09"
+   "ref": "backend release_1.1.0@7b61c5518",
+   "date": "2026-11-30"
   },
   "steps": [
    "Create a delivery order and ship it so the gate pass is AWAITING_GATE_OUT.",
@@ -21013,7 +21013,7 @@
   "title": "Customer and vendor can be hard-deleted while documents point at them",
   "summary": "A customer or vendor that already has orders, invoices, receipts or bills can be deleted. The documents then point at a partner that no longer exists and reports, ledgers and statements break.",
   "status": "still-bug",
-  "status_evidence": "CustomerDomainService.validateDelete:323-327 and VendorDomainService.validateDelete:133 are TODO no-ops; base DomainService.delete hard-deletes; document_header.partner_id has no FK, so nothing blocks. | Repro: DELETE /api/sales/customers/{id} for a customer with invoices returns 204 and removes the row.",
+  "status_evidence": "Partly fixed (re-checked 2026-11-30): customer delete returns 409 when a non-purchase document points at it (CustomerDomainService:337, commit 08d274907). Still open: VendorDomainService:152 validateDelete is still an empty TODO and bills point at the vendor; customers with only deposits or field collections are not blocked. Owner decision: should a vendor with bills or payments be undeletable, like customers?",
   "evidence_level": "verified",
   "found": "2026-11-02",
   "source": "BACKEND-BY-MODULE/03-sales.md",
@@ -21024,8 +21024,8 @@
   "theme": "",
   "set": "review-be",
   "checked": {
-   "ref": "321870e96",
-   "date": "2026-11-09"
+   "ref": "backend release_1.1.0@7b61c5518",
+   "date": "2026-11-30"
   },
   "steps": [
    "Create a customer and a demand for it.",
@@ -21262,8 +21262,8 @@
   "severity": "high",
   "title": "Credit memo trusts caller's unit price, tax rate and quantity",
   "summary": "A credit memo line takes the unit price and tax rate from the request instead of the sales return line. A clerk can credit 90.00 for a unit sold at 9.00; after approval the ledger and a cash refund follow the inflated amount.",
-  "status": "still-bug",
-  "status_evidence": "CreditMemoMapper.toRefundLineEntity:96-101 uses dto unitPrice/taxRate over return line values. Qty IS capped (CreditMemoService:397-410) but price/tax are not; no total cap. | Repro: POST /api/sales/credit-memos line unitPrice 90 on a 9.00 return line: total 90 stored.",
+  "status": "wontfix",
+  "status_evidence": "Re-checked 2026-11-30. NOT fixed (high): only the quantity is capped against the return line (CreditMemoService:396-418). CreditMemoMapper:96-102 still takes unitPrice and taxRate from the request with no check against the return line and no cap on the total, so a clerk can credit 90 for a unit sold at 9; the credit flows to the ledger, outstanding and refund. Suggested: lock price and tax to the return line, manager override only if needed. || Owner decision 2026-11-30: by design. The client wants to set price and VAT on a credit memo themselves, so the request's unitPrice/taxRate stay open. Risk accepted: a clerk can credit more per unit than was sold; revisit with a permission or audit trail if the client asks.",
   "evidence_level": "verified",
   "found": "2026-10-31",
   "source": "backend-sales-bugs-2026-10-31.md B4",
@@ -21275,8 +21275,8 @@
   "theme": "",
   "set": "notes-B",
   "checked": {
-   "ref": "321870e96",
-   "date": "2026-11-09"
+   "ref": "owner decision 2026-11-30",
+   "date": "2026-11-30"
   },
   "steps": [
    "Receive a sales return of 1 unit sold at 9.00.",
@@ -21460,8 +21460,8 @@
   "severity": "high",
   "title": "Scheme id on demand line not checked: status, dates, minimums, customer type",
   "summary": "Any scheme id sent on a demand line is trusted. A paused or expired PROMO scheme still gives free units, and a scheme meant for another customer type or item does too. Clerks or a modified client can claim goods they are not entitled to.",
-  "status": "still-bug",
-  "status_evidence": "injectPromoFreeLines:1360-1385 loads PromoReward by scheme id only; no status/date/minimum/customer-type check anywhere (validateLines also ignores appliedPricingSchemaId). | Repro: Demand line with appliedPricingSchemaId of a PAUSED PROMO scheme, qty >= buyQty: free offerQty stamped.",
+  "status": "fixed",
+  "status_evidence": "Re-checked 2026-11-30. DemandSchemeEligibilityValidator (new, SalesDemandDomainService:1575) checks the scheme exists, is ACTIVE, in its dates, covers the item and customer type and meets minimum quantity and value, before free units are stamped. Not checked: budget and maxRedemption; uses today's date, not the demand date.",
   "evidence_level": "verified",
   "found": "2026-10-31",
   "source": "backend-saleschain-bugs-2026-10-31.md SC-2",
@@ -21473,8 +21473,8 @@
   "theme": "",
   "set": "notes-B",
   "checked": {
-   "ref": "321870e96",
-   "date": "2026-11-09"
+   "ref": "backend release_1.1.0@7b61c5518",
+   "date": "2026-11-30"
   },
   "steps": [
    "Create a PROMO scheme, then pause it (status PAUSED).",
@@ -21624,8 +21624,8 @@
   "severity": "medium",
   "title": "Edit Customer Refund: changed amount silently ignored",
   "summary": "Editing a customer refund and changing the amount looks like it saves, but the refund and the credit memo keep the old amount, with no error. The user believes the amount changed.",
-  "status": "still-bug",
-  "status_evidence": "CustomerRefundService.update:97-111 copies only account/currency/rate/date/period/method/notes; refundAmount and applications ignored, no rejection, returns 200. | Repro: PUT /api/sales/customer-refunds/{id} refundAmount 600 on a 500 refund: 200, amount stays 500.",
+  "status": "fixed",
+  "status_evidence": "Re-checked 2026-11-30. CustomerRefundService:119,134-139 now throws when refundAmount is changed (cancel and recreate); no longer silently ignored.",
   "evidence_level": "verified",
   "found": "2026-10-27",
   "source": "E2E bugs #5",
@@ -21637,8 +21637,8 @@
   "theme": "",
   "set": "notes-A",
   "checked": {
-   "ref": "321870e96",
-   "date": "2026-11-09"
+   "ref": "backend release_1.1.0@7b61c5518",
+   "date": "2026-11-30"
   },
   "steps": [
    "Create and approve a credit memo of 1000, POST /api/sales/customer-refunds for 500.",
@@ -21698,8 +21698,8 @@
   "severity": "medium",
   "title": "Credit-limit override authoriser can be any user id",
   "summary": "When a coordinator overrides a credit-limit block, the request names the person who authorised it. Any existing user id is accepted, so the audit trail can name someone who never approved.",
-  "status": "still-bug",
-  "status_evidence": "SalesDemandCoordinationService.verifyCredit:256 only userRepository.existsById on overrideUserId; endpoint needs sales.demand.credit.approve and an audit event is published, but the named authoriser is never checked for authority. | Repro: POST /coordination/credit/verify override=true overrideUserId=any user id remarks=x: accepted.",
+  "status": "fixed",
+  "status_evidence": "Re-checked 2026-11-30. SalesDemandCoordinationService:254-256 uses the signed-in user as the authoriser and ignores overrideUserId from the client; stricter than the developer comment.",
   "evidence_level": "verified",
   "found": "2026-11-02",
   "source": "BACKEND-BY-MODULE/03-sales.md",
@@ -21710,8 +21710,8 @@
   "theme": "",
   "set": "review-be",
   "checked": {
-   "ref": "321870e96",
-   "date": "2026-11-09"
+   "ref": "backend release_1.1.0@7b61c5518",
+   "date": "2026-11-30"
   },
   "steps": [
    "Customer over limit, demand PENDING_COORDINATION.",
@@ -21731,8 +21731,8 @@
   "severity": "medium",
   "title": "Vendor create copies id, status and code from the request",
   "summary": "Creating a vendor with an existing vendor id in the body turns the save into an update and overwrites that vendor and its addresses. A posted partnerCode also bypasses the generated series and a posted status skips the default ACTIVE.",
-  "status": "still-bug",
-  "status_evidence": "VendorMapper.toEntity:26-29 sets id from DTO; validateCreate checks only name/partnerCode; DomainService.create:112 save(entity) with id set merges over the existing vendor. | Repro: POST vendors with id of an existing vendor: overwrites it instead of creating.",
+  "status": "fixed",
+  "status_evidence": "Re-checked 2026-11-30. VendorDomainService.prepareForCreate (l.105-112): id nulled, status forced ACTIVE, child ids nulled; a typed partnerCode is kept if unique.",
   "evidence_level": "likely",
   "found": "2026-11-02",
   "source": "BACKEND-BY-MODULE/03-sales.md",
@@ -21743,8 +21743,8 @@
   "theme": "",
   "set": "review-be",
   "checked": {
-   "ref": "321870e96",
-   "date": "2026-11-09"
+   "ref": "backend release_1.1.0@7b61c5518",
+   "date": "2026-11-30"
   },
   "steps": [
    "POST /api/sales/vendors with a valid body and \"id\": <id of an existing vendor>.",
@@ -21764,7 +21764,7 @@
   "title": "Customer update overwrites credit limit, status, rep and territory with no audit",
   "summary": "A normal customer edit can silently change or erase the credit limit, flip the status and move the sales rep, without the audit event that the dedicated credit-limit endpoint writes. Credit control relies on that limit.",
   "status": "still-bug",
-  "status_evidence": "CustomerDomainService.updateFields:523-536 overwrites status/creditLimit/salesRepresentative from PUT body; only the dedicated credit-limit endpoint audits (CustomerFacadeImpl:36-70). BaseEntity keeps lastModified only. | Repro: PUT /api/sales/customers/{id} with different creditLimit/status: applied, no change-event audit.",
+  "status_evidence": "Partly fixed (re-checked 2026-11-30): creditLimit is never changed by PUT (only the dedicated credit-limit API, which audits), so the money risk is closed. status and salesRepresentative can still be changed by PUT with no audit event (CustomerDomainService:531-550).",
   "evidence_level": "verified",
   "found": "2026-11-02",
   "source": "BACKEND-BY-MODULE/03-sales.md",
@@ -21776,8 +21776,8 @@
   "theme": "",
   "set": "review-be",
   "checked": {
-   "ref": "321870e96",
-   "date": "2026-11-09"
+   "ref": "backend release_1.1.0@7b61c5518",
+   "date": "2026-11-30"
   },
   "steps": [
    "GET /api/sales/customers/{id} and note creditLimit.",
@@ -21820,8 +21820,8 @@
   "severity": "medium",
   "title": "IMS endpoints are not scoped to the rep's customers",
   "summary": "The IMS (retailer stock report) screens list only the rep's own customers, but the create, read and template endpoints accept any customer id. A rep can submit or read reports of another rep's outlets.",
-  "status": "still-bug",
-  "status_evidence": "Only getSummary/getCustomers use customerScope() (ImsReportDomainService:343,366). create, getById, draft, template have no scope check; validateCreate only checks the customer exists. | Repro: User with sales.ims.create POSTs /api/sales/ims-reports for a customer not assigned to them: accepted.",
+  "status": "fixed",
+  "status_evidence": "Re-checked 2026-11-30. ImsReportDomainService requireCustomerInScope on getById, create and getDraft returns 403 outside the user's own or territory customers; sales.ims.approve and super admin see all. (Reconciliation endpoints were not in the report and are not scoped.)",
   "evidence_level": "likely",
   "found": "2026-11-02",
   "source": "BACKEND-BY-MODULE/03-sales.md",
@@ -21832,8 +21832,8 @@
   "theme": "",
   "set": "review-be",
   "checked": {
-   "ref": "",
-   "date": "2026-11-09"
+   "ref": "backend release_1.1.0@7b61c5518",
+   "date": "2026-11-30"
   },
   "steps": [
    "As a rep with sales.ims.create, pick a customer that GET /api/sales/ims-reports/customers does not list for that rep.",
@@ -21853,8 +21853,8 @@
   "severity": "medium",
   "title": "Invoice edit does not re-sync paymentStatus and can drop total below paid",
   "summary": "Editing an invoice's shipping or handling cost after payment changes the total but not the stored payment status. A FULLY_PAID invoice can have a positive amount due while still marked paid (overdue counts miss it), or the total can fall below what was already paid.",
-  "status": "still-bug",
-  "status_evidence": "InvoiceDomainService.updateFields:766-789 sets shipping/handling and recomputes total with no check vs applied amount; setPaymentStatus only in receipt/deposit apply paths. Line cuts are blocked, header costs are not. | Repro: PUT /api/sales/invoices/{id} raising shippingCost on a FULLY_PAID invoice: paymentStatus stays FULLY_PAID; lowering it below the paid amount is accepted.",
+  "status": "fixed",
+  "status_evidence": "Re-checked 2026-11-30. InvoiceDomainService:798,806-819 recomputes payment status after every edit and rejects a total below the paid amount (commit 1249ddc99).",
   "evidence_level": "verified",
   "found": "2026-11-02",
   "source": "BACKEND-BY-MODULE/03-sales.md",
@@ -21865,8 +21865,8 @@
   "theme": "",
   "set": "review-be",
   "checked": {
-   "ref": "",
-   "date": "2026-11-09"
+   "ref": "backend release_1.1.0@7b61c5518",
+   "date": "2026-11-30"
   },
   "steps": [
    "Create an invoice and pay it in full (POST /api/sales/receipts applied to it).",
@@ -21886,8 +21886,8 @@
   "severity": "medium",
   "title": "Receipt may apply twice to the same invoice in one request",
   "summary": "One receipt request can list the same invoice twice. Each line passes on its own, so an invoice with 100 outstanding gets 200 applied and its balance goes negative.",
-  "status": "still-bug",
-  "status_evidence": "ReceiptDomainService.validateCreate:186-189/validateApplication:222-232 check each application against stored balance; no per-invoice aggregation on create (update path does dedupe, :281-299). | Repro: POST /api/sales/receipts with two applications to one invoice (outstanding 100), 100 each, payment 200: both pass.",
+  "status": "fixed",
+  "status_evidence": "Re-checked 2026-11-30. ReceiptDomainService:186-196 rejects the same invoice twice in one receipt and caps the total applied.",
   "evidence_level": "verified",
   "found": "2026-11-02",
   "source": "BACKEND-BY-MODULE/03-sales.md",
@@ -21898,8 +21898,8 @@
   "theme": "",
   "set": "review-be",
   "checked": {
-   "ref": "321870e96",
-   "date": "2026-11-09"
+   "ref": "backend release_1.1.0@7b61c5518",
+   "date": "2026-11-30"
   },
   "steps": [
    "Invoice with 100 outstanding.",
@@ -21919,8 +21919,8 @@
   "severity": "medium",
   "title": "Order from a demand copies the demand's whole customer discount",
   "summary": "An order made from a demand takes the whole demand discount even if it covers only part of the demand, so partial or second orders are over-discounted and the order total can fall below its lines.",
-  "status": "still-bug",
-  "status_evidence": "SalesOrderDomainService.snapshotCustomerCategoryDiscount:619-624 copies demand's full % and amount to every linked order; not scaled to the order's own lines. | Repro: Create two sales orders for one approved demand: each gets the full demand discount amount.",
+  "status": "wontfix",
+  "status_evidence": "Re-checked 2026-11-30. NOT fixed: SalesOrderDomainService:628-632 copies the demand's full discount amount and percent into every linked order, unscaled. Keeping the percentage the demand agreed is sound; the fixed amount is not (a partial or second order is over-discounted). Depends on the decision about several orders per demand (2.13). || Owner decision 2026-11-30: with one demand = one order, copying the demand's whole discount into its order is correct. It only becomes a problem if several orders per demand are ever allowed (then split it per order).",
   "evidence_level": "likely",
   "found": "2026-11-02",
   "source": "BACKEND-BY-MODULE/03-sales.md",
@@ -21931,8 +21931,8 @@
   "theme": "",
   "set": "review-be",
   "checked": {
-   "ref": "321870e96",
-   "date": "2026-11-09"
+   "ref": "owner decision 2026-11-30",
+   "date": "2026-11-30"
   },
   "steps": [
    "Approved demand with 2 lines and a customer discount.",
@@ -21953,7 +21953,7 @@
   "title": "A demand can be turned into several sales orders",
   "summary": "The same demand can be turned into several sales orders (a retry or a second user). Nothing stops duplicates or caps quantities. Whether several orders per demand are intended is an open product question.",
   "status": "still-bug",
-  "status_evidence": "SalesOrderDomainService.validateHeader:754 accepts APPROVED or SO_CREATED; no unique index on demand_id (only V7 plain index), no qty cap. Multi-order may be intended (getOrderDetails doc) but nothing limits it. | Repro: POST /api/sales/orders twice with the same demandId: both 201.",
+  "status_evidence": "Re-checked 2026-11-30. Several orders per demand are allowed on purpose (validateHeader accepts APPROVED or SO_CREATED, SalesOrderDomainService:801-806) but with no quantity cap against the demand and no unique index; with the discount issue (2.12) direct API use can order more than was demanded. Owner decision: may one demand produce several orders? If yes: cap total ordered quantity at the demand quantity and split the discount per order; if no: block the second order. || Owner decision 2026-11-30: for now one demand gives one order. The backend still allows several (SalesOrderDomainService:801-806), so the rule is not enforced: block a second order for a demand that already has one.",
   "evidence_level": "likely",
   "found": "2026-11-02",
   "source": "BACKEND-BY-MODULE/03-sales.md",
@@ -21964,8 +21964,8 @@
   "theme": "",
   "set": "review-be",
   "checked": {
-   "ref": "321870e96",
-   "date": "2026-11-09"
+   "ref": "owner decision 2026-11-30",
+   "date": "2026-11-30"
   },
   "steps": [
    "Approved demand.",
@@ -22019,8 +22019,8 @@
   "severity": "medium",
   "title": "IMS opening stock subtracts sold quantity from all verified reports, including later months",
   "summary": "Opening stock for an IMS report subtracts quantities sold in every verified report, including later months. If March and April are verified, a February report shows too little stock and valid sales are rejected.",
-  "status": "still-bug",
-  "status_evidence": "ImsReportLineRepository.sumSoldQtyGroupedByItemIdForVerifiedReports has no month filter; ImsOpeningStockService.computeOpeningStockByItemId:94-95 subtracts all verified sold qty. | Repro: Verify IMS reports for March and April for a customer, then submit February: In Stock is reduced by Mar+Apr sold qty.",
+  "status": "fixed",
+  "status_evidence": "Re-checked 2026-11-30. ImsReportLineRepository:23 now filters reportMonth < :reportMonth; opening stock subtracts only earlier verified months.",
   "evidence_level": "likely",
   "found": "2026-11-02",
   "source": "BACKEND-BY-MODULE/03-sales.md",
@@ -22031,8 +22031,8 @@
   "theme": "",
   "set": "review-be",
   "checked": {
-   "ref": "",
-   "date": "2026-11-09"
+   "ref": "backend release_1.1.0@7b61c5518",
+   "date": "2026-11-30"
   },
   "steps": [
    "Customer with 100 delivered in January; verify a March report that sold 30.",
@@ -22052,7 +22052,7 @@
   "title": "\"Outstanding\" ignores credit memos and differs between three screens",
   "summary": "The amount a customer owes is calculated differently on the collection screen, the customer overview and the credit check. A customer with an approved but unrefunded credit memo is asked to pay too much, and the wrong figure is stored on each collection.",
   "status": "still-bug",
-  "status_evidence": "Three formulas remain: CollectionDomainService.resolveOutstanding:139 (no credit memos/refunds), SalesOrderCustomerOverviewService.batchOutstanding:330 (memos, no deposits), batchBalance:355. | Repro: Customer with an approved credit memo: collection outstanding differs from customer overview outstanding.",
+  "status_evidence": "Re-checked 2026-11-30. Still two rules. The customer overview and credit check subtract approved credit memos; the collection screen (CollectionDomainService:139 resolveOutstanding) does not, and the snapshot stored on every collection (outstandingBeforeAmount) overstates what is owed. The developer says memos cannot clear invoices, yet the overview subtracts them. Owner decision: do approved credit memos reduce what a customer owes before any refund? Pick one rule for all screens. || Owner decision 2026-11-30: an approved credit memo DOES reduce what the customer owes. The customer overview already does; the collection screen (CollectionDomainService.resolveOutstanding:139) and the stored outstandingBeforeAmount do not: make them subtract approved credit memos too, so every screen shows one number.",
   "evidence_level": "likely",
   "found": "2026-11-02",
   "source": "BACKEND-BY-MODULE/03-sales.md",
@@ -22063,8 +22063,8 @@
   "theme": "",
   "set": "review-be",
   "checked": {
-   "ref": "",
-   "date": "2026-11-09"
+   "ref": "owner decision 2026-11-30",
+   "date": "2026-11-30"
   },
   "steps": [
    "Invoice 10,000, receipt 2,000, approved credit memo 1,000, no refund.",
@@ -22083,8 +22083,8 @@
   "severity": "medium",
   "title": "Invoice tax and discount rules",
   "summary": "The invoice line accepts its own tax rate. VAT can be lowered or removed at invoicing even though the order fixed it. The invoice total is also built in two places, which can drift.",
-  "status": "still-bug",
-  "status_evidence": "InvoiceMapper.toLineEntity:248 uses dto.getTaxRate() over the order line rate (also InvoiceDomainService.applyLineEdits:839); total built in InvoiceMapper:122 and recomputeDiscountAndTotal:811. | Repro: POST /api/sales/invoices with line taxRate 0 on an order line taxed 15: invoice carries no VAT.",
+  "status": "wontfix",
+  "status_evidence": "Re-checked 2026-11-30. InvoiceMapper:276-277 and invoice edits (InvoiceDomainService:903) still take unit price and tax rate from the request, with the order line as fallback. The developer says the client may change VAT and the UI does not allow it; direct API use can zero the VAT or change the price, so this is a money/authorization risk. Owner decision: refuse on the server, or allow only with a manager override? || Owner decision 2026-11-30: for now let invoice price and VAT stay editable through the API; may need a server rule or manager override in the future.",
   "evidence_level": "likely",
   "found": "2026-11-02",
   "source": "BACKEND-BY-MODULE/03-sales.md",
@@ -22095,8 +22095,8 @@
   "theme": "",
   "set": "review-be",
   "checked": {
-   "ref": "",
-   "date": "2026-11-09"
+   "ref": "owner decision 2026-11-30",
+   "date": "2026-11-30"
   },
   "steps": [
    "Order line with 15% tax, delivered.",
@@ -22116,8 +22116,8 @@
   "severity": "medium",
   "title": "Two coordinators verifying different gates can overwrite each other",
   "summary": "Two coordinators verifying different gates of one demand at the same moment can overwrite each other: the later save writes the other gate back to false and the demand never becomes ready.",
-  "status": "still-bug",
-  "status_evidence": "SalesDemandCoordinationService.loadDetailed:322-330 findDetailedById, no lock; DocumentHeader has no @Version (only workflow entities do); each verify saves whole demand. | Repro: Verify quantity and payment gates concurrently on one demand: last commit overwrites the other gate flag.",
+  "status": "fixed",
+  "status_evidence": "Re-checked 2026-11-30. SalesDemandCoordinationService.loadCoordinatable takes a row lock (lockIdById) before loading the demand, used by every verify and rework path.",
   "evidence_level": "likely",
   "found": "2026-11-02",
   "source": "BACKEND-BY-MODULE/03-sales.md",
@@ -22128,8 +22128,8 @@
   "theme": "",
   "set": "review-be",
   "checked": {
-   "ref": "321870e96",
-   "date": "2026-11-09"
+   "ref": "backend release_1.1.0@7b61c5518",
+   "date": "2026-11-30"
   },
   "steps": [
    "Send POST /api/sales/demands/{id}/coordination/payment/verify and /coordination/quantity/verify at the same time.",
@@ -22148,8 +22148,8 @@
   "severity": "medium",
   "title": "Order and demand lines accept any quantity, price, total and tax",
   "summary": "Order and demand lines accept quantity 0 or negative, negative prices and tax, and a totalValue that does not match quantity times price. Receivables, tax and the credit check follow the client-sent total.",
-  "status": "still-bug",
-  "status_evidence": "SalesOrderDomainService.validateLines:774 and SalesDemandDomainService.validateLines:1249 only null-check item/quantity; line DTOs have no bean validation; no DB CHECK on line qty/price. | Repro: POST /api/sales/orders with quantity -5 or unitPrice -1: accepted.",
+  "status": "wontfix",
+  "status_evidence": "Partly fixed (re-checked 2026-11-30): SalesLineAmountValidator (new) requires quantity above 0, no negative price/total/tax amount, tax rate 0-100, on order and demand create and update (demand lines skip the tax checks). Not enforced: line total equals quantity x price, deliberately, because the user may change the selling price. Owner decision: confirm that is intended. || Owner decision 2026-11-30: wontfix. The line total is not tied to quantity x price on purpose (the user may change the selling price); the UI keeps them consistent, direct API calls could not. Revisit if the client asks.",
   "evidence_level": "verified",
   "found": "2026-11-02",
   "source": "BACKEND-BY-MODULE/03-sales.md",
@@ -22165,8 +22165,8 @@
   "theme": "",
   "set": "review-be",
   "checked": {
-   "ref": "321870e96",
-   "date": "2026-11-09"
+   "ref": "owner decision 2026-11-30",
+   "date": "2026-11-30"
   },
   "steps": [
    "POST /api/sales/orders with a line quantity -5 (or unitPrice -1, or totalValue 1 for 1000 x 100).",
@@ -22188,8 +22188,8 @@
   "severity": "medium",
   "title": "Pricing scheme reward numbers are not range-checked",
   "summary": "A pricing scheme can be saved and activated with a 250% or negative discount, zero minimum quantity or negative budget. Once discounts are applied these would give wrong prices.",
-  "status": "still-bug",
-  "status_evidence": "PricingSchemeDomainService.validateDiscountReward/validateCashbackReward/validatePromoReward:448-495 only null checks; reward DTOs have no @Min/@DecimalMax; no DB check constraint. | Repro: POST /api/sales/pricing-schemes DISCOUNT PERCENTAGE value 150: 201.",
+  "status": "fixed",
+  "status_evidence": "Re-checked 2026-11-30. PricingSchemeDomainService:416-544: percentages 0-100, amounts/minimums/budget not negative, PROMO buy/free quantity above 0, on create and update.",
   "evidence_level": "likely",
   "found": "2026-11-02",
   "source": "BACKEND-BY-MODULE/03-sales.md",
@@ -22203,8 +22203,8 @@
   "theme": "",
   "set": "review-be",
   "checked": {
-   "ref": "321870e96",
-   "date": "2026-11-09"
+   "ref": "backend release_1.1.0@7b61c5518",
+   "date": "2026-11-30"
   },
   "steps": [
    "POST /api/sales/pricing-schemes with a DISCOUNT reward, mode PERCENTAGE, value 150.",
@@ -22277,8 +22277,8 @@
   "severity": "medium",
   "title": "Product distribution: PENDING record deleted or edited while its workflow task is open; update leaves orphan lines",
   "summary": "A product distribution that is waiting for approval can be deleted or edited without touching its approval task. The approver still sees the task and approving fails, leaving a stuck instance; each edit also leaves orphan line rows.",
-  "status": "still-bug",
-  "status_evidence": "ProductDistributionService.delete:264/update:136 act on PENDING record without touching the workflow instance; update clears items (no orphanRemoval, distribution_id nullable, V1:1450) leaving orphan lines. | Repro: Delete a PENDING distribution with an open approval task: approver still sees it, approval fails. PUT it, then look for product_distribution_line rows with null distribution_id.",
+  "status": "wontfix",
+  "status_evidence": "Re-checked 2026-11-30. NOT fixed: the developer says no delete exists, but DELETE and PUT /api/sales/product-distributions/{id} are live (ProductDistributionService:140-175, 269-277). Neither touches the workflow instance, and update clears items with no orphanRemoval. Owner decision: block delete/edit while pending, or cancel the approval task? || Owner decision 2026-11-30: the UI does not allow deleting or editing a pending product distribution; the backend just keeps the endpoints. Left as is; if delete is ever enabled in the UI, it must cancel the workflow task first.",
   "evidence_level": "likely",
   "found": "2026-11-02",
   "source": "BACKEND-BY-MODULE/03-sales.md",
@@ -22289,8 +22289,8 @@
   "theme": "",
   "set": "review-be",
   "checked": {
-   "ref": "",
-   "date": "2026-11-09"
+   "ref": "owner decision 2026-11-30",
+   "date": "2026-11-30"
   },
   "steps": [
    "Create a distribution that starts an approval (POST /api/sales/product-distributions).",
@@ -22310,8 +22310,8 @@
   "severity": "medium",
   "title": "`FinancialLedgerService.recordInvoiceCancelled` has no caller",
   "summary": "The method that would reverse an invoice in the customer ledger is never used. Either invoices can never be cancelled (then the method is dead code) or a future cancel path will forget to call it.",
-  "status": "still-bug",
-  "status_evidence": "FinancialLedgerService.recordInvoiceCancelled:49 has no caller in main code (git grep release_beta_1.0.0); no invoice cancel path exists to call it. | Repro: Cancel an invoice: no INVOICE_CANCELLED ledger reversal can ever be written.",
+  "status": "fixed",
+  "status_evidence": "Re-checked 2026-11-30. Commit 518c563e0 removed the dead recordInvoiceCancelled; invoices cannot be cancelled, corrections go through credit memos (acceptable if intended).",
   "evidence_level": "likely",
   "found": "2026-11-02",
   "source": "BACKEND-BY-MODULE/03-sales.md",
@@ -22322,8 +22322,8 @@
   "theme": "",
   "set": "review-be",
   "checked": {
-   "ref": "321870e96",
-   "date": "2026-11-09"
+   "ref": "backend release_1.1.0@7b61c5518",
+   "date": "2026-11-30"
   },
   "steps": [
    "Search the code for callers of recordInvoiceCancelled: none.",
@@ -22342,8 +22342,8 @@
   "severity": "medium",
   "title": "Document numbers are not unique in the database and a client may supply its own",
   "summary": "Document numbers should be unique and always come from the numbering series. The database now enforces uniqueness for most tables, but a client can still choose its own order number, and a duplicate would surface as a raw database error.",
-  "status": "still-bug",
-  "status_evidence": "No unique index on doc_number for document_header/receipt/deposit/refund/memo (only gate_pass_return). Client docNumber now closed: invoice/receipt DTOs have none; order/demand/return check existsByDocNumber. | Repro: Series counter set below used numbers (see P3-B3): next document repeats a number and the DB accepts it.",
+  "status": "fixed",
+  "status_evidence": "Re-checked 2026-11-30. Commit 518c563e0: the number always comes from the series (order, demand, return mappers ignore the client's), and doc_number is UNIQUE on the main tables (V1). Residual: if the series counter is reset below used numbers, the unique constraint raises a raw error with no friendly message.",
   "evidence_level": "verified",
   "found": "2026-11-02",
   "source": "BACKEND-BY-MODULE/03-sales.md",
@@ -22357,8 +22357,8 @@
   "theme": "",
   "set": "review-be",
   "checked": {
-   "ref": "",
-   "date": "2026-11-09"
+   "ref": "backend release_1.1.0@7b61c5518",
+   "date": "2026-11-30"
   },
   "steps": [
    "POST /api/sales/orders with \"docNumber\":\"SO-CUSTOM-1\" twice.",
@@ -22377,8 +22377,8 @@
   "severity": "medium",
   "title": "Month-end close fact provider runs queries per order and computes the unbilled list twice",
   "summary": "Opening the month-end close sales facts loads every order of the month one by one, and does it twice. A month with thousands of orders makes the period-closing page slow.",
-  "status": "still-bug",
-  "status_evidence": "SalesCloseDataProviderImpl.unbilledOrders:135-162 loops orders, one line query each plus lastShipDate delivery query per unbilled order; factsFor and unbilledDeliveries each recompute it. | Repro: Open period-close sales facts for a month with many orders: queries scale with order count (performance only).",
+  "status": "fixed",
+  "status_evidence": "Re-checked 2026-11-30. SalesCloseDataProviderImpl:150-222 loads all order lines and ship dates in one query each and caches per request.",
   "evidence_level": "likely",
   "found": "2026-11-02",
   "source": "BACKEND-BY-MODULE/03-sales.md",
@@ -22389,8 +22389,8 @@
   "theme": "",
   "set": "review-be",
   "checked": {
-   "ref": "",
-   "date": "2026-11-09"
+   "ref": "backend release_1.1.0@7b61c5518",
+   "date": "2026-11-30"
   },
   "steps": [
    "Month with many sales orders (seed 500+).",
@@ -22410,8 +22410,8 @@
   "severity": "medium",
   "title": "Non-expanded geography lists run 4+ queries per node",
   "summary": "Listing geography nodes by tier without expand sends several queries per node, so a list of 300 territories sends about 1,200 queries.",
-  "status": "still-bug",
-  "status_evidence": "SalesGeographyDomainService.toEnrichedResponse:238-251: countByParentId, findIdsByLocation_Id, findActiveManagerForGeography per node when expand is off. | Repro: GET geography by-tier for TERRITORY without expand: several queries per node (performance only).",
+  "status": "fixed",
+  "status_evidence": "Re-checked 2026-11-30. SalesGeographyDomainService:134-198 uses batched toEnrichedResponses (child counts, customers, managers in one query each).",
   "evidence_level": "verified",
   "found": "2026-11-02",
   "source": "BACKEND-BY-MODULE/03-sales.md",
@@ -22422,8 +22422,8 @@
   "theme": "",
   "set": "review-be",
   "checked": {
-   "ref": "",
-   "date": "2026-11-09"
+   "ref": "backend release_1.1.0@7b61c5518",
+   "date": "2026-11-30"
   },
   "steps": [
    "GET /api/sales/geographies/by-tier?tierLevel=TERRITORY (no expand).",
@@ -22442,8 +22442,8 @@
   "severity": "medium",
   "title": "IMS summary loads every customer in scope",
   "summary": "The mobile home summary for IMS reports loads all of the rep's customers just to count them.",
-  "status": "still-bug",
-  "status_evidence": "ImsReportDomainService.getSummary:343 customerRepository.findAll(customerScope()) loads every Customer entity only to count and collect ids. | Repro: Open IMS summary as a rep with many outlets (performance only).",
+  "status": "fixed",
+  "status_evidence": "Re-checked 2026-11-30. ImsReportDomainService:386-399 getSummary uses count(spec) instead of loading customers.",
   "evidence_level": "verified",
   "found": "2026-11-02",
   "source": "BACKEND-BY-MODULE/03-sales.md",
@@ -22454,8 +22454,8 @@
   "theme": "",
   "set": "review-be",
   "checked": {
-   "ref": "",
-   "date": "2026-11-09"
+   "ref": "backend release_1.1.0@7b61c5518",
+   "date": "2026-11-30"
   },
   "steps": [
    "As a rep with many outlets: GET /api/sales/ims-reports/summary?month=2026-10."
