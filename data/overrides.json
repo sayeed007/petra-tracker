@@ -90,9 +90,9 @@
   "date": "2026-11-09"
  },
  "rv-be:sales:1.1": {
-  "status": "still-bug",
-  "note": "Partly fixed (re-checked 2026-11-30): the request can no longer set the gates, status is forced to PENDING_COORDINATION and the payment gate is waived only when no amount exists. Still open: paymentVerifiedAmount is copied from the request, and PUT with gateVerificationRequired=false (SalesDemandController:81, needs only sales.demand.edit) keeps every passed gate while lines and amount change. Suggested: allow that flag only for coordinators.",
-  "ref": "backend release_1.1.0@7b61c5518",
+  "status": "wontfix",
+  "note": "Partly fixed (re-checked 2026-11-30): the request can no longer set the gates, status is forced to PENDING_COORDINATION and the payment gate is waived only when no amount exists. Still open: paymentVerifiedAmount is copied from the request, and PUT with gateVerificationRequired=false (SalesDemandController:81, needs only sales.demand.edit) keeps every passed gate while lines and amount change. Suggested: allow that flag only for coordinators. || Owner/UI check 2026-11-30: gateVerificationRequired=false is used by our own screen (QTY Validation > Add Item, addSalesDemandLines): the coordinator adds lines and the demand keeps its gates while the server re-works totals. So it is a feature. Remaining gap is only that the API accepts it from anyone with sales.demand.edit; restricting it to coordinators would close that, not needed now.",
+  "ref": "owner decision 2026-11-30",
   "date": "2026-11-30"
  },
  "rv-be:sales:1.3": {
@@ -120,15 +120,15 @@
   "date": "2026-11-30"
  },
  "rv-be:sales:2.12": {
-  "status": "still-bug",
-  "note": "Re-checked 2026-11-30. NOT fixed: SalesOrderDomainService:628-632 copies the demand's full discount amount and percent into every linked order, unscaled. Keeping the percentage the demand agreed is sound; the fixed amount is not (a partial or second order is over-discounted). Depends on the decision about several orders per demand (2.13).",
-  "ref": "backend release_1.1.0@7b61c5518",
+  "status": "wontfix",
+  "note": "Re-checked 2026-11-30. NOT fixed: SalesOrderDomainService:628-632 copies the demand's full discount amount and percent into every linked order, unscaled. Keeping the percentage the demand agreed is sound; the fixed amount is not (a partial or second order is over-discounted). Depends on the decision about several orders per demand (2.13). || Owner decision 2026-11-30: with one demand = one order, copying the demand's whole discount into its order is correct. It only becomes a problem if several orders per demand are ever allowed (then split it per order).",
+  "ref": "owner decision 2026-11-30",
   "date": "2026-11-30"
  },
  "rv-be:sales:2.13": {
-  "status": "decision",
-  "note": "Re-checked 2026-11-30. Several orders per demand are allowed on purpose (validateHeader accepts APPROVED or SO_CREATED, SalesOrderDomainService:801-806) but with no quantity cap against the demand and no unique index; with the discount issue (2.12) direct API use can order more than was demanded. Owner decision: may one demand produce several orders? If yes: cap total ordered quantity at the demand quantity and split the discount per order; if no: block the second order.",
-  "ref": "backend release_1.1.0@7b61c5518",
+  "status": "still-bug",
+  "note": "Re-checked 2026-11-30. Several orders per demand are allowed on purpose (validateHeader accepts APPROVED or SO_CREATED, SalesOrderDomainService:801-806) but with no quantity cap against the demand and no unique index; with the discount issue (2.12) direct API use can order more than was demanded. Owner decision: may one demand produce several orders? If yes: cap total ordered quantity at the demand quantity and split the discount per order; if no: block the second order. || Owner decision 2026-11-30: for now one demand gives one order. The backend still allows several (SalesOrderDomainService:801-806), so the rule is not enforced: block a second order for a demand that already has one.",
+  "ref": "owner decision 2026-11-30",
   "date": "2026-11-30"
  },
  "rv-be:sales:2.14": {
@@ -234,9 +234,9 @@
   "date": "2026-11-26"
  },
  "sales:B4": {
-  "status": "still-bug",
-  "note": "Re-checked 2026-11-30. NOT fixed (high): only the quantity is capped against the return line (CreditMemoService:396-418). CreditMemoMapper:96-102 still takes unitPrice and taxRate from the request with no check against the return line and no cap on the total, so a clerk can credit 90 for a unit sold at 9; the credit flows to the ledger, outstanding and refund. Suggested: lock price and tax to the return line, manager override only if needed.",
-  "ref": "backend release_1.1.0@7b61c5518",
+  "status": "wontfix",
+  "note": "Re-checked 2026-11-30. NOT fixed (high): only the quantity is capped against the return line (CreditMemoService:396-418). CreditMemoMapper:96-102 still takes unitPrice and taxRate from the request with no check against the return line and no cap on the total, so a clerk can credit 90 for a unit sold at 9; the credit flows to the ledger, outstanding and refund. Suggested: lock price and tax to the return line, manager override only if needed. || Owner decision 2026-11-30: by design. The client wants to set price and VAT on a credit memo themselves, so the request's unitPrice/taxRate stay open. Risk accepted: a clerk can credit more per unit than was sold; revisit with a permission or audit trail if the client asks.",
+  "ref": "owner decision 2026-11-30",
   "date": "2026-11-30"
  },
  "sales:B12": {
@@ -1601,15 +1601,15 @@
   "date": "2026-11-09"
  },
  "rv-be:sales:1.2": {
-  "status": "still-bug",
-  "note": "Re-checked 2026-11-30. NOT fixed (developer comment is only a dot): SalesOrderMapper:66 copies orderCompletionDecision; with PENDING_FULFILLMENT, SalesOrderDomainService:541-543 calls completeWithoutWorkflow(), so the order is approved with no workflow and no permission check.",
-  "ref": "backend release_1.1.0@7b61c5518",
+  "status": "wontfix",
+  "note": "Re-checked 2026-11-30. NOT fixed (developer comment is only a dot): SalesOrderMapper:66 copies orderCompletionDecision; with PENDING_FULFILLMENT, SalesOrderDomainService:541-543 calls completeWithoutWorkflow(), so the order is approved with no workflow and no permission check. || Owner decision 2026-11-30: by design. The client wants some orders to skip the approval flow for faster delivery (orderCompletionDecision). Open point for later: today any user who can create an order can use it; restricting it to a permission would keep the feature and close the risk.",
+  "ref": "owner decision 2026-11-30",
   "date": "2026-11-30"
  },
  "rv-be:sales:2.4": {
-  "status": "still-bug",
-  "note": "Re-checked 2026-11-30. Price/tax part NOT fixed: quantity is validated, but ItemReturnMapper:93-95 still lets the request's unitPrice and taxRate override the order line, so return value, credit and refund follow the typed price. Suggested: always value a return at the original order-line price.",
-  "ref": "backend release_1.1.0@7b61c5518",
+  "status": "wontfix",
+  "note": "Re-checked 2026-11-30. Price/tax part NOT fixed: quantity is validated, but ItemReturnMapper:93-95 still lets the request's unitPrice and taxRate override the order line, so return value, credit and refund follow the typed price. Suggested: always value a return at the original order-line price. || Owner decision 2026-11-30: by design, same client request as the credit memo: the client sets the return price and VAT.",
+  "ref": "owner decision 2026-11-30",
   "date": "2026-11-30"
  },
  "rv-be:sales:2.7": {
@@ -1685,21 +1685,21 @@
   "date": "2026-11-30"
  },
  "rv-be:sales:2.8": {
-  "status": "decision",
-  "note": "Re-checked 2026-11-30. Still two rules. The customer overview and credit check subtract approved credit memos; the collection screen (CollectionDomainService:139 resolveOutstanding) does not, and the snapshot stored on every collection (outstandingBeforeAmount) overstates what is owed. The developer says memos cannot clear invoices, yet the overview subtracts them. Owner decision: do approved credit memos reduce what a customer owes before any refund? Pick one rule for all screens.",
-  "ref": "backend release_1.1.0@7b61c5518",
+  "status": "still-bug",
+  "note": "Re-checked 2026-11-30. Still two rules. The customer overview and credit check subtract approved credit memos; the collection screen (CollectionDomainService:139 resolveOutstanding) does not, and the snapshot stored on every collection (outstandingBeforeAmount) overstates what is owed. The developer says memos cannot clear invoices, yet the overview subtracts them. Owner decision: do approved credit memos reduce what a customer owes before any refund? Pick one rule for all screens. || Owner decision 2026-11-30: an approved credit memo DOES reduce what the customer owes. The customer overview already does; the collection screen (CollectionDomainService.resolveOutstanding:139) and the stored outstandingBeforeAmount do not: make them subtract approved credit memos too, so every screen shows one number.",
+  "ref": "owner decision 2026-11-30",
   "date": "2026-11-30"
  },
  "rv-be:sales:2.9": {
-  "status": "decision",
-  "note": "Re-checked 2026-11-30. InvoiceMapper:276-277 and invoice edits (InvoiceDomainService:903) still take unit price and tax rate from the request, with the order line as fallback. The developer says the client may change VAT and the UI does not allow it; direct API use can zero the VAT or change the price, so this is a money/authorization risk. Owner decision: refuse on the server, or allow only with a manager override?",
-  "ref": "backend release_1.1.0@7b61c5518",
+  "status": "wontfix",
+  "note": "Re-checked 2026-11-30. InvoiceMapper:276-277 and invoice edits (InvoiceDomainService:903) still take unit price and tax rate from the request, with the order line as fallback. The developer says the client may change VAT and the UI does not allow it; direct API use can zero the VAT or change the price, so this is a money/authorization risk. Owner decision: refuse on the server, or allow only with a manager override? || Owner decision 2026-11-30: for now let invoice price and VAT stay editable through the API; may need a server rule or manager override in the future.",
+  "ref": "owner decision 2026-11-30",
   "date": "2026-11-30"
  },
  "rv-be:sales:5.2": {
-  "status": "still-bug",
-  "note": "Re-checked 2026-11-30. NOT fixed: the developer says no delete exists, but DELETE and PUT /api/sales/product-distributions/{id} are live (ProductDistributionService:140-175, 269-277). Neither touches the workflow instance, and update clears items with no orphanRemoval. Owner decision: block delete/edit while pending, or cancel the approval task?",
-  "ref": "backend release_1.1.0@7b61c5518",
+  "status": "wontfix",
+  "note": "Re-checked 2026-11-30. NOT fixed: the developer says no delete exists, but DELETE and PUT /api/sales/product-distributions/{id} are live (ProductDistributionService:140-175, 269-277). Neither touches the workflow instance, and update clears items with no orphanRemoval. Owner decision: block delete/edit while pending, or cancel the approval task? || Owner decision 2026-11-30: the UI does not allow deleting or editing a pending product distribution; the backend just keeps the endpoints. Left as is; if delete is ever enabled in the UI, it must cancel the workflow task first.",
+  "ref": "owner decision 2026-11-30",
   "date": "2026-11-30"
  },
  "rv-be:sales:6.1": {
