@@ -150,9 +150,9 @@
   "date": "2026-11-30"
  },
  "rv-be:sales:4.1": {
-  "status": "decision",
-  "note": "Partly fixed (re-checked 2026-11-30): SalesLineAmountValidator (new) requires quantity above 0, no negative price/total/tax amount, tax rate 0-100, on order and demand create and update (demand lines skip the tax checks). Not enforced: line total equals quantity x price, deliberately, because the user may change the selling price. Owner decision: confirm that is intended.",
-  "ref": "backend release_1.1.0@7b61c5518",
+  "status": "wontfix",
+  "note": "Partly fixed (re-checked 2026-11-30): SalesLineAmountValidator (new) requires quantity above 0, no negative price/total/tax amount, tax rate 0-100, on order and demand create and update (demand lines skip the tax checks). Not enforced: line total equals quantity x price, deliberately, because the user may change the selling price. Owner decision: confirm that is intended. || Owner decision 2026-11-30: wontfix. The line total is not tied to quantity x price on purpose (the user may change the selling price); the UI keeps them consistent, direct API calls could not. Revisit if the client asks.",
+  "ref": "owner decision 2026-11-30",
   "date": "2026-11-30"
  },
  "rv-be:sales:4.2": {
@@ -1602,7 +1602,7 @@
  },
  "rv-be:sales:1.2": {
   "status": "wontfix",
-  "note": "Re-checked 2026-11-30. NOT fixed (developer comment is only a dot): SalesOrderMapper:66 copies orderCompletionDecision; with PENDING_FULFILLMENT, SalesOrderDomainService:541-543 calls completeWithoutWorkflow(), so the order is approved with no workflow and no permission check. || Owner decision 2026-11-30: by design. The client wants some orders to skip the approval flow for faster delivery (orderCompletionDecision). Open point for later: today any user who can create an order can use it; restricting it to a permission would keep the feature and close the risk.",
+  "note": "Re-checked 2026-11-30. NOT fixed (developer comment is only a dot): SalesOrderMapper:66 copies orderCompletionDecision; with PENDING_FULFILLMENT, SalesOrderDomainService:541-543 calls completeWithoutWorkflow(), so the order is approved with no workflow and no permission check. || Owner decision 2026-11-30: by design. The client wants some orders to skip the approval flow for faster delivery (orderCompletionDecision). Open point for later: today any user who can create an order can use it; restricting it to a permission would keep the feature and close the risk. || Owner confirmed 2026-11-30: leave as is for now (no separate permission yet).",
   "ref": "owner decision 2026-11-30",
   "date": "2026-11-30"
  },
