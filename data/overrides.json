@@ -4447,10 +4447,10 @@
   "date": "2026-11-29"
  },
  "rv-fe:shared:52": {
-  "status": "in-progress",
-  "note": "Fixed on branch fix/shared-page-param-parsing (not merged yet): the field-force page/size reader moved to src/shared/utils/parse-page.ts (with its test) and is now also used by lot breakdown, LC master and the users list, which read Number(param || 1) and could send NaN for ?page=abc. Text, zero, negatives and sizes over 100 fall back to the defaults. firstParam already replaced the repeated-parameter copies; the two trim-and-default readers stay on purpose.",
+  "status": "fixed",
+  "note": "Fixed on branch fix/shared-page-param-parsing (merged in release_1.1.0): the field-force page/size reader moved to src/shared/utils/parse-page.ts (with its test) and is now also used by lot breakdown, LC master and the users list, which read Number(param || 1) and could send NaN for ?page=abc. Text, zero, negatives and sizes over 100 fall back to the defaults. firstParam already replaced the repeated-parameter copies; the two trim-and-default readers stay on purpose.",
   "ref": "fix/shared-page-param-parsing",
-  "date": "2026-11-29"
+  "date": "2026-11-30"
  },
  "rv-fe:shared:58": {
   "status": "fixed",
@@ -4483,10 +4483,10 @@
   "date": "2026-11-29"
  },
  "rv-fe:shared:36": {
-  "status": "in-progress",
-  "note": "Fixed on branch fix/document-pdf-long-tail (not merged yet): terms taller than a page now run on to further PDF pages (a heading never sits alone at the bottom), and the signatures plus remarks box stay together on the page that has room. A document whose tail fits one page lays out exactly as before. New test: 80 terms and 7 approvers give 3+ pages, a short order stays on one. Designations are no longer cut (batch 5); the Excel signature crash was fixed earlier.",
+  "status": "fixed",
+  "note": "Fixed on branch fix/document-pdf-long-tail (merged in release_1.1.0): terms taller than a page now run on to further PDF pages (a heading never sits alone at the bottom), and the signatures plus remarks box stay together on the page that has room. A document whose tail fits one page lays out exactly as before. New test: 80 terms and 7 approvers give 3+ pages, a short order stays on one. Designations are no longer cut (batch 5); the Excel signature crash was fixed earlier.",
   "ref": "fix/document-pdf-long-tail",
-  "date": "2026-11-29"
+  "date": "2026-11-30"
  },
  "rv-fe:shared:54": {
   "status": "fixed",
@@ -4534,12 +4534,12 @@
   "status": "in-progress",
   "ref": "feature/money-format-follows-settings",
   "date": "2026-11-30",
-  "note": "Done on branch feature/money-format-follows-settings (not merged yet; it contains the earlier fix/money-format-consolidation). Owner rule 2026-11-29: every amount and quantity in every module follows the company Number Format setting, with a lakh/crore choice added to the setting. Frontend: formatAppNumber groups lakh/crore; the settings screen offers 1,00,000.00 and 1,00,000; the purchase-only Indian grouping helpers are deleted; about 160 files in purchase, sales, settings, accounting, inventory, field-force, reports, shipping, gate-pass and shared now display through useFormatNumber / AppNumber / formatAppNumber (column factories take a FormatNumber parameter; the sales-order customer credit fields are numbers, formatted on screen); PDF and Tally-style exports group lakh/crore too (Excel cells stay numbers and use the PC's own digit grouping). Missing values show '-'. Backend: branch feature/number-format-lakh-crore adds LAKH_CRORE and LAKH_CRORE_DECIMAL to NumberFormatOption (label stored as text, no migration; FormatService groups by hand; 3 unit tests pass). Verified in a browser: an e2e stack built from the backend branch, lakh/crore-sized purchase, sales (up to 50 crore) and accounting data, then a crawl of 127 list and detail pages under all six formats in English and the lakh/crore format in Bangla: every number shown in a wrong grouping was reported; the crawl found two real leaks (ASE target 'BDT 15000' and invoice line price), both fixed, and then only account codes, phone and bank numbers remained. Not covered: field-force screens had no data in the stack, and PDF/Excel files were checked by unit tests only. Existing companies keep their current setting; to see 12,34,567 a company chooses 1,00,000.00 in Settings. The seed default stays 1,000,000 (owner decision)."
+  "note": "Done on branch feature/money-format-follows-settings (merged in release_1.1.0; it contains the earlier fix/money-format-consolidation). Owner rule 2026-11-29: every amount and quantity in every module follows the company Number Format setting, with a lakh/crore choice added to the setting. Frontend: formatAppNumber groups lakh/crore; the settings screen offers 1,00,000.00 and 1,00,000; the purchase-only Indian grouping helpers are deleted; about 160 files in purchase, sales, settings, accounting, inventory, field-force, reports, shipping, gate-pass and shared now display through useFormatNumber / AppNumber / formatAppNumber (column factories take a FormatNumber parameter; the sales-order customer credit fields are numbers, formatted on screen); PDF and Tally-style exports group lakh/crore too (Excel cells stay numbers and use the PC's own digit grouping). Missing values show '-'. Backend: branch feature/number-format-lakh-crore adds LAKH_CRORE and LAKH_CRORE_DECIMAL to NumberFormatOption (label stored as text, no migration; FormatService groups by hand; 3 unit tests pass). Verified in a browser: an e2e stack built from the backend branch, lakh/crore-sized purchase, sales (up to 50 crore) and accounting data, then a crawl of 127 list and detail pages under all six formats in English and the lakh/crore format in Bangla: every number shown in a wrong grouping was reported; the crawl found two real leaks (ASE target 'BDT 15000' and invoice line price), both fixed, and then only account codes, phone and bank numbers remained. Not covered: field-force screens had no data in the stack, and PDF/Excel files were checked by unit tests only. Existing companies keep their current setting; to see 12,34,567 a company chooses 1,00,000.00 in Settings. The seed default stays 1,000,000 (owner decision). Frontend merged 2026-11-30. The backend half (feature/number-format-lakh-crore) is not merged yet: until it is, choosing a lakh/crore format in Settings is refused by the backend, so keep this item in progress."
  },
  "rv-fe:shared:15": {
-  "status": "in-progress",
+  "status": "fixed",
   "ref": "fix/shared-add-multiple-rows",
-  "date": "2026-11-29",
-  "note": "Fixed on branch fix/shared-add-multiple-rows (not merged yet): in the lookup panel only finished rows (lot + bin + quantity) were passed to Add Multiple, and on Done the panel was rebuilt from its answer, so a half-typed row (a lot with no bin yet) vanished. The panel now has applySelections(): it swaps in what Add Multiple returned and keeps the rows that were started but unfinished. The manual panel already passed every started row, so it was not affected. Typechecked and linted only; not run in a browser (the dialog opens from an adjustment/transfer form), so please try: Inventory > Adjustment > New, type a lot without a bin, Add Multiple, Done. The search-clear half was fixed earlier."
+  "date": "2026-11-30",
+  "note": "Fixed on branch fix/shared-add-multiple-rows (merged in release_1.1.0): in the lookup panel only finished rows (lot + bin + quantity) were passed to Add Multiple, and on Done the panel was rebuilt from its answer, so a half-typed row (a lot with no bin yet) vanished. The panel now has applySelections(): it swaps in what Add Multiple returned and keeps the rows that were started but unfinished. The manual panel already passed every started row, so it was not affected. Typechecked and linted only; not run in a browser (the dialog opens from an adjustment/transfer form), so please try: Inventory > Adjustment > New, type a lot without a bin, Add Multiple, Done. The search-clear half was fixed earlier."
  }
 }
